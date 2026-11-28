@@ -1,0 +1,131 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { profile } from '../data/site';
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/fraunces/full-italic.css';
+import '@fontsource-variable/manrope';
+import '../styles/global.css';
+
+interface Props { title?: string; description?: string; }
+const { title, description = profile.description } = Astro.props;
+const fullTitle = title ? `${title} | Mayur Das` : 'Mayur Das | Content Strategist & Conversion Copywriter';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og.jpg', Astro.site);
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <meta name="theme-color" content="#0c1422" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'Person', name: profile.name, jobTitle: profile.role,
+      url: 'https://mayurdas.vercel.app', sameAs: [profile.linkedin, profile.studio.url],
+      address: { '@type': 'PostalAddress', addressLocality: 'New Delhi', addressCountry: 'IN' },
+    })} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true" transition:persist></div>
+    <Nav />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let io: IntersectionObserver | undefined;
+
+      function countUp(el: HTMLElement) {
+        const end = Number(el.dataset.count || 0);
+        if (reduce()) { el.textContent = end.toLocaleString('en-IN'); return; }
+        const t0 = performance.now(), dur = 1600;
+        const tick = (t: number) => {
+          const p = Math.min(1, (t - t0) / dur);
+          const e = 1 - Math.pow(1 - p, 4);
+          el.textContent = Math.round(end * e).toLocaleString('en-IN');
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+
+      function setup() {
+        io?.disconnect();
+        io = new IntersectionObserver((entries) => {
+          for (const en of entries) {
+            if (!en.isIntersecting) continue;
+            const el = en.target as HTMLElement;
+            el.classList.add('is-in');
+            if (el.dataset.count) countUp(el);
+            io?.unobserve(el);
+          }
+        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+        document.querySelectorAll('[data-reveal]:not(.is-in), .split:not(.is-in), [data-count], .photo').forEach((el) => io?.observe(el));
+
+        // Cursor spotlight on cards
+        document.querySelectorAll<HTMLElement>('.spot').forEach((card) => {
+          card.addEventListener('pointermove', (e) => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+            card.style.setProperty('--my', `${e.clientY - r.top}px`);
+          });
+        });
+
+        // Magnetic buttons (fine pointers only)
+        if (matchMedia('(pointer: fine)').matches && !reduce()) {
+          document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((b) => {
+            b.addEventListener('pointermove', (e) => {
+              const r = b.getBoundingClientRect();
+              b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.3}px)`;
+            });
+            b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+          });
+        }
+      }
+
+      // Scroll progress + parallax, one rAF per frame
+      let ticking = false;
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const h = document.documentElement;
+          const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+          document.querySelector<HTMLElement>('.progress')?.style.setProperty('--p', String(p));
+          if (!reduce() && innerWidth > 900) {
+            document.querySelectorAll<HTMLElement>('[data-parallax]').forEach((el) => {
+              const r = el.getBoundingClientRect();
+              const k = Number(el.dataset.parallax || 0.1);
+              el.style.transform = `translate3d(0, ${(r.top + r.height / 2 - innerHeight / 2) * -k}px, 0)`;
+            });
+          }
+          ticking = false;
+        });
+      }
+      addEventListener('scroll', onScroll, { passive: true });
+      document.addEventListener('astro:after-swap', () => document.documentElement.classList.add('js'));
+      document.addEventListener('astro:page-load', () => { setup(); onScroll(); });
+    </script>
+    <style is:global>
+      .progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 200; background: linear-gradient(90deg, var(--coral), var(--amber)); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+      ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .55s; animation-timing-function: cubic-bezier(.2, .75, .15, 1); }
+    </style>
+  </body>
+</html>

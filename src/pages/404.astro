@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found">
+  <section class="nf dark grain">
+    <div class="wrap">
+      <p class="eyebrow">404</p>
+      <h1>This page is <em>invisible.</em></h1>
+      <p class="lede soft">Which, as I like to say, equals irrelevant. Let’s get you somewhere useful.</p>
+      <div class="row"><a class="btn" href="/">Back home</a><a class="btn btn-ghost" href="/samples/">Writing samples</a></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { min-height: 100svh; display: flex; align-items: center; padding: 120px 0 80px; position: relative; }
+  h1 { font-size: clamp(48px, 8vw, 110px); font-weight: 400; margin: 18px 0 20px; }
+  em { color: var(--amber); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+</style>

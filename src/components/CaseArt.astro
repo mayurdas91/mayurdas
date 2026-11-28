@@ -1,0 +1,80 @@
+---
+// Hand-drawn vector art for each case study (no stock imagery needed).
+interface Props { slug: string; }
+const { slug } = Astro.props;
+---
+<div class="art" data-art={slug} aria-hidden="true">
+  {slug === 'kaeppra' && (
+    <svg viewBox="0 0 400 300">
+      <rect width="400" height="300" fill="#1c2a45" />
+      <circle cx="320" cy="70" r="120" fill="#e9a23b" opacity=".14" />
+      <g class="float a">
+        <rect x="70" y="120" width="170" height="130" rx="6" fill="#f5efe4" />
+        <path d="M60 120 L250 120 L235 85 L75 85 Z" fill="#e8664a" />
+        <path d="M75 85 h32 l-6 35 h-36z M139 85 h32 l2 35 h-36z" fill="#f6c56f" opacity=".9" />
+        <rect x="95" y="160" width="50" height="90" rx="3" fill="#1c2a45" />
+        <rect x="160" y="160" width="60" height="44" rx="3" fill="#e9a23b" opacity=".85" />
+        <text x="155" y="112" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="20" fill="#0c1422">Kaeppra</text>
+      </g>
+      <g class="float b">
+        <rect x="262" y="140" width="96" height="110" rx="10" fill="#0c1422" stroke="#e9a23b" stroke-opacity=".5" />
+        <rect x="276" y="215" width="12" height="22" fill="#e9a23b" /><rect x="294" y="198" width="12" height="39" fill="#e9a23b" /><rect x="312" y="180" width="12" height="57" fill="#f6c56f" /><rect x="330" y="160" width="12" height="77" fill="#e8664a" />
+        <path d="M276 175 l20 -12 l18 6 l26 -20" stroke="#f5efe4" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      </g>
+      <path d="M150 40 l10 18 l10 -18 l10 18 l10 -18 v22 h-40z" fill="#e9a23b" class="float c" />
+    </svg>
+  )}
+  {slug === 'the-custom-craft' && (
+    <svg viewBox="0 0 400 300">
+      <rect width="400" height="300" fill="#13202f" />
+      <circle cx="90" cy="250" r="140" fill="#e8664a" opacity=".12" />
+      <g class="float a">
+        <rect x="110" y="50" width="180" height="200" rx="10" fill="none" stroke="#f5efe4" stroke-opacity=".5" stroke-width="3" />
+        <rect x="110" y="50" width="180" height="22" rx="6" fill="#f5efe4" opacity=".14" />
+        <g class="nozzle"><rect x="186" y="72" width="28" height="22" rx="4" fill="#e9a23b" /><path d="M194 94 h12 l-6 10z" fill="#e9a23b" /></g>
+        <rect x="140" y="234" width="120" height="8" rx="2" fill="#f5efe4" opacity=".6" />
+      </g>
+      <g class="layers">
+        {[0,1,2,3,4,5,6,7].map((i) => <rect x={160 + i * 2} y={226 - i * 10} width={80 - i * 4} height="8" rx="3" fill={i % 2 ? '#f6c56f' : '#e9a23b'} style={`--i:${i}`} />)}
+      </g>
+      <g class="float b" font-family="Manrope, sans-serif" font-weight="700" font-size="13">
+        <rect x="292" y="120" width="86" height="34" rx="17" fill="#f5efe4" /><text x="335" y="142" text-anchor="middle" fill="#0c1422">+46% visits</text>
+        <rect x="18" y="80" width="80" height="34" rx="17" fill="#e8664a" /><text x="58" y="102" text-anchor="middle" fill="#fff">SEO blogs</text>
+      </g>
+    </svg>
+  )}
+  {slug === 'hospital-communication' && (
+    <svg viewBox="0 0 400 300">
+      <rect width="400" height="300" fill="#1a2237" />
+      <circle cx="330" cy="240" r="130" fill="#f6c56f" opacity=".12" />
+      <g class="float a">
+        <rect x="90" y="40" width="160" height="220" rx="6" fill="#f5efe4" transform="rotate(-6 170 150)" />
+        <rect x="130" y="50" width="160" height="220" rx="6" fill="#fffaf2" />
+        <rect x="148" y="70" width="124" height="60" rx="4" fill="#e8664a" />
+        <text x="210" y="108" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="20" fill="#fff">Her Day</text>
+        <rect x="148" y="144" width="124" height="6" rx="3" fill="#1c2a45" opacity=".7" />
+        <rect x="148" y="158" width="100" height="6" rx="3" fill="#1c2a45" opacity=".35" />
+        <rect x="148" y="172" width="112" height="6" rx="3" fill="#1c2a45" opacity=".35" />
+        <rect x="148" y="194" width="56" height="52" rx="4" fill="#e9a23b" opacity=".75" />
+        <rect x="212" y="196" width="60" height="6" rx="3" fill="#1c2a45" opacity=".35" />
+        <rect x="212" y="210" width="50" height="6" rx="3" fill="#1c2a45" opacity=".35" />
+      </g>
+      <g class="float b">
+        <circle cx="320" cy="90" r="34" fill="#e9a23b" />
+        <path d="M313 72 h14 v11 h11 v14 h-11 v11 h-14 v-11 h-11 v-14 h11z" fill="#0c1422" />
+      </g>
+    </svg>
+  )}
+</div>
+<style>
+  .art { width: 100%; height: 100%; }
+  .art svg { width: 100%; height: 100%; display: block; }
+  .float { animation: bob 6s ease-in-out infinite; transform-box: fill-box; }
+  .float.b { animation-delay: -2s; animation-duration: 7s; }
+  .float.c { animation-delay: -4s; }
+  @keyframes bob { 50% { transform: translateY(-8px); } }
+  .layers rect { transform-box: fill-box; transform-origin: 50% 100%; animation: layer 4.8s var(--ease) infinite; animation-delay: calc(var(--i) * .35s); }
+  @keyframes layer { 0%, 8% { transform: scaleY(0); opacity: 0; } 20%, 85% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+  .nozzle { animation: nozzle 2.4s ease-in-out infinite; transform-box: fill-box; }
+  @keyframes nozzle { 50% { transform: translateX(-40px); } }
+</style>

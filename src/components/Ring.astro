@@ -1,0 +1,16 @@
+---
+// A rotating ring of words: the Ouroboros Mayur uses to describe how he works.
+interface Props { text: string; size?: number; class?: string; }
+const { text, size = 520, class: cls } = Astro.props;
+const id = `ring-${Math.random().toString(36).slice(2, 8)}`;
+---
+<svg class:list={['ring', cls]} viewBox="0 0 200 200" width={size} height={size} aria-hidden="true">
+  <defs><path id={id} d="M100,100 m-86,0 a86,86 0 1,1 172,0 a86,86 0 1,1 -172,0" /></defs>
+  <circle cx="100" cy="100" r="97" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-dasharray="1 3.2" />
+  <text><textPath href={`#${id}`} textLength="538" lengthAdjust="spacing">{text}</textPath></text>
+</svg>
+<style>
+  .ring { overflow: visible; animation: spin 40s linear infinite; }
+  .ring text { font: 600 9.6px var(--sans); letter-spacing: .3em; text-transform: uppercase; fill: currentColor; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>

@@ -1,0 +1,103 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CaseArt from '../../components/CaseArt.astro';
+
+export async function getStaticPaths() {
+  const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+  return work.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, next: work[(i + 1) % work.length] } }));
+}
+const { entry, next } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base title={`${d.client}: case study`} description={d.summary}>
+  <article>
+    <header class="case-hero dark grain">
+      <div class="wrap case-hero-grid">
+        <div>
+          <a class="back" href="/#work"><span aria-hidden="true">←</span> All case studies</a>
+          <p class="eyebrow" data-reveal>Freelance project · {d.sector}</p>
+          <h1 transition:name={`title-${entry.id}`}>{d.title}</h1>
+          <p class="lede soft" data-reveal style="--d:2">{d.summary}</p>
+        </div>
+        <div class="case-art-lg" transition:name={`art-${entry.id}`}><CaseArt slug={entry.id} /></div>
+      </div>
+    </header>
+
+    <div class="wrap facts" data-reveal>
+      <dl>
+        <div><dt>Client</dt><dd>{d.client}</dd></div>
+        <div><dt>My role</dt><dd>{d.role}</dd></div>
+        <div><dt>Disciplines</dt><dd>{d.disciplines.join(', ')}</dd></div>
+      </dl>
+      <ol class="steps" aria-label="Process">
+        {d.steps.map((s, i) => <li style={`--d:${i}`} data-reveal><span>{String(i + 1).padStart(2, '0')}</span>{s}</li>)}
+      </ol>
+    </div>
+
+    {d.results.length > 0 && (
+      <section class="wrap results" aria-label="Results">
+        {d.results.map((r, i) => (
+          <div class="result" data-reveal style={`--d:${i}`}>
+            <p class="result-num">{r.value}</p>
+            <p class="soft">{r.label}</p>
+          </div>
+        ))}
+      </section>
+    )}
+
+    <div class="wrap body">
+      <div class="prose" data-reveal><Content /></div>
+    </div>
+  </article>
+
+  <section class="next dark grain" aria-label="Next case study">
+    <a class="wrap next-inner" href={`/work/${next.id}/`}>
+      <span class="eyebrow">Next case study</span>
+      <span class="next-title">{next.data.client} <span class="arrow" aria-hidden="true">→</span></span>
+      <span class="soft">{next.data.sector}</span>
+    </a>
+  </section>
+  <section class="cta-mini">
+    <div class="wrap">
+      <h2>Want results like these?</h2>
+      <a class="btn btn-ink" href="/#contact" data-magnetic>Let’s talk about your project <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .case-hero { position: relative; padding: 150px 0 80px; overflow: hidden; }
+  .case-hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(30px, 5vw, 70px); align-items: center; }
+  .back { display: inline-flex; gap: 8px; color: var(--on-ink-soft); text-decoration: none; font-weight: 600; font-size: 15px; margin-bottom: 26px; }
+  .back:hover { color: var(--amber); }
+  .eyebrow { display: flex; }
+  h1 { font-size: clamp(36px, 4.6vw, 64px); line-height: 1.06; margin: 18px 0 22px; font-weight: 400; }
+  .case-art-lg { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 3; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .8); }
+  .facts { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; padding: 56px 0 10px; border-bottom: 1px solid var(--line-paper); }
+  dl { margin: 0; display: grid; gap: 18px; }
+  dt { font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--coral); }
+  dd { margin: 4px 0 0; font-size: 17px; font-weight: 600; }
+  .steps { list-style: none; padding: 0; margin: 0 0 40px; display: grid; gap: 10px; align-content: start; }
+  .steps li { display: flex; align-items: center; gap: 16px; padding: 12px 18px; border-radius: 14px; background: var(--paper-2); font: 400 22px var(--serif); }
+  .steps span { font: 700 12px var(--sans); color: var(--coral); letter-spacing: .1em; }
+  .results { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; padding-top: 50px; }
+  .result { padding: 28px; border-radius: var(--radius); background: var(--ink); color: var(--on-ink); }
+  .result-num { font: 400 clamp(44px, 5vw, 64px)/1 var(--serif); color: var(--amber); margin: 0 0 10px; }
+  .result p:last-child { margin: 0; color: var(--on-ink-soft); }
+  .body { padding: 70px 0 110px; }
+  .prose { max-width: 720px; margin-inline: auto; }
+  .next { position: relative; }
+  .next-inner { display: grid; gap: 10px; padding: 80px 0; text-decoration: none; }
+  .next-title { font: italic 400 clamp(44px, 7vw, 96px)/1 var(--serif); }
+  .next-title .arrow { display: inline-block; color: var(--amber); transition: transform .5s var(--ease); }
+  .next-inner:hover .next-title .arrow { transform: translateX(16px); }
+  .cta-mini { padding: 70px 0; }
+  .cta-mini .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+  .cta-mini h2 { font-size: clamp(30px, 4vw, 48px); }
+  @media (max-width: 860px) {
+    .case-hero { padding-top: 120px; }
+    .case-hero-grid, .facts { grid-template-columns: 1fr; }
+  }
+</style>

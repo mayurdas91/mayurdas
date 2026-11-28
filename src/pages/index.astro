@@ -1,0 +1,480 @@
+---
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Ring from '../components/Ring.astro';
+import CaseArt from '../components/CaseArt.astro';
+import portrait from '../assets/mayur-das.jpg';
+import { profile, stats, services, experience, sectors, skills, tools, education, certifications, photos } from '../data/site';
+import { sampleCount } from '../data/samples';
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const split = (s: string) => s.split('|');
+---
+<Base>
+  <!-- ============ HERO ============ -->
+  <section class="hero dark grain" aria-labelledby="hero-title">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" data-reveal>Content strategist · Copywriter · Founder</p>
+        <h1 id="hero-title" class="split">
+          {split('Invisible brands|don’t get|<em>chosen.</em>').map((l, i) => <span class="line" style={`--i:${i}`}><span set:html={l} /></span>)}
+        </h1>
+        <p class="lede soft" data-reveal style="--d:4">
+          I’m <strong class="hl">Mayur Das</strong>. For more than ten years I’ve written the words that get SaaS, fintech, edtech, healthcare and consumer brands found on Google, trusted by readers and chosen over the competition.
+        </p>
+        <div class="hero-cta" data-reveal style="--d:5">
+          <a class="btn" href="#contact" data-magnetic>Start a project <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#work" data-magnetic>See the results</a>
+        </div>
+        <ul class="proof" data-reveal style="--d:6" aria-label="Highlights">
+          <li><strong>MBA</strong> in AI &amp; Machine Learning</li>
+          <li><strong>B.Tech</strong> in Computer Science</li>
+          <li><strong>Founder</strong>, Studio Ra Hu</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" data-reveal="scale" style="--d:2">
+        <Ring text="Write ✦ Rank ✦ Convert ✦ Measure ✦ Evolve ✦ " size={560} class="hero-ring" />
+        <div class="portrait">
+          <Picture src={portrait} formats={['avif', 'webp']} widths={[360, 560, 820]} sizes="(max-width: 900px) 70vw, 420px" alt="Portrait of Mayur Das in a navy suit" loading="eager" fetchpriority="high" />
+        </div>
+        <div class="chip chip-a"><span class="num">+20</span> domain authority<br /><small>for a tech brand</small></div>
+        <div class="chip chip-b"><span class="num">2,000+</span> subscribers<br /><small>in a single day</small></div>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#about" aria-label="Scroll to About"><span></span></a>
+  </section>
+
+  <!-- ============ SECTORS MARQUEE ============ -->
+  <div class="dark marquee-band" aria-label="Sectors I have written for">
+    <div class="marquee">
+      <div class="marquee-track">
+        {[...sectors, ...sectors].map((s, i) => <span class="marquee-item" aria-hidden={i >= sectors.length ? 'true' : undefined}>{s}</span>)}
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PROBLEM / ABOUT ============ -->
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <div>
+        <p class="eyebrow" data-reveal>Why this matters</p>
+        <h2 id="about-title" class="split">
+          <span class="line"><span>Invisibility equals</span></span>
+          <span class="line" style="--i:1"><span><em>irrelevance.</em></span></span>
+        </h2>
+        <div class="about-body" data-reveal style="--d:2">
+          <p class="lede">If buyers can’t find you, they choose someone else. If they find you and your words don’t land, they still choose someone else. Every unclear page is a sale quietly walking to a competitor.</p>
+          <p class="soft">I fix both sides of that problem. I started as a writer, grew into SEO and content strategy, and now blend copywriting with data analytics, user experience and AI. That mix means you get words that read well <em>and</em> pages that rank, convert and report back with numbers.</p>
+          <p class="soft">Today I run <a href={profile.studio.url}>Studio Ra Hu</a>, my digital marketing studio, and I still write and lead strategy myself. You work with me, not a chain of hand-offs.</p>
+        </div>
+      </div>
+      <div class="about-side">
+        <div class="photo about-photo" data-parallax="0.06">
+          <img src={photos.desk.src} alt={photos.desk.alt} loading="lazy" width="900" height="1100" />
+          <a class="credit" href={photos.desk.link} target="_blank" rel="noopener">Photo: {photos.desk.by}</a>
+        </div>
+        <blockquote class="quote" data-reveal>
+          <p>“You’ve got to start with the customer experience and work back toward the technology.”</p>
+          <footer>Steve Jobs, and the rule I write by</footer>
+        </blockquote>
+      </div>
+    </div>
+
+    <div class="wrap stats" role="list">
+      {stats.map((s, i) => (
+        <div class="stat" role="listitem" data-reveal style={`--d:${i}`}>
+          <p class="stat-num"><span data-count={s.value}>{s.value.toLocaleString('en-IN')}</span><span class="suffix">{s.suffix}</span></p>
+          <p class="stat-label soft">{s.label}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="section dark grain" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <p class="eyebrow" data-reveal>What I do</p>
+          <h2 id="services-title" class="split"><span class="line"><span>Stop being overlooked.</span></span><span class="line" style="--i:1"><span><em>Start being chosen.</em></span></span></h2>
+        </div>
+        <p class="soft head-note" data-reveal style="--d:2">Guesswork is expensive. Each service below pairs persuasive writing with the data to prove it worked.</p>
+      </div>
+      <div class="services">
+        {services.map((s, i) => (
+          <article class="service spot" data-reveal style={`--d:${i % 4}`}>
+            <span class="service-no">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{s.title}</h3>
+            <p class="soft">{s.body}</p>
+            <ul class="tags">{s.tags.map((t) => <li>{t}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CASE STUDIES ============ -->
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <p class="eyebrow" data-reveal>Freelance case studies</p>
+          <h2 id="work-title" class="split"><span class="line"><span>Proof, not</span></span><span class="line" style="--i:1"><span><em>promises.</em></span></span></h2>
+        </div>
+        <p class="soft head-note" data-reveal style="--d:2">Three recent projects I led end to end as a freelancer, from first research to the numbers after launch.</p>
+      </div>
+      <div class="cases">
+        {work.map((w, i) => (
+          <a class="case" href={`/work/${w.id}/`} data-reveal style={`--d:${i}`}>
+            <div class="case-art" transition:name={`art-${w.id}`}><CaseArt slug={w.id} /></div>
+            <div class="case-body">
+              <p class="case-meta">{w.data.client} · {w.data.sector}</p>
+              <h3 transition:name={`title-${w.id}`}>{w.data.title}</h3>
+              {w.data.results.length > 0 && (
+                <ul class="case-results">
+                  {w.data.results.slice(0, 2).map((r) => <li><strong>{r.value}</strong> {r.label.toLowerCase()}</li>)}
+                </ul>
+              )}
+              <span class="link-arrow">Read the case study <span class="arrow" aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SAMPLES TEASER ============ -->
+  <section class="samples-band dark grain" aria-labelledby="samples-title">
+    <div class="photo samples-photo" aria-hidden="true">
+      <img src={photos.typewriter.src} alt="" loading="lazy" width="1600" height="1000" data-parallax="0.08" />
+    </div>
+    <div class="wrap samples-inner">
+      <p class="eyebrow" data-reveal>Published writing</p>
+      <h2 id="samples-title" class="split"><span class="line"><span>{sampleCount}+ live pieces.</span></span><span class="line" style="--i:1"><span><em>Read them yourself.</em></span></span></h2>
+      <p class="lede soft" data-reveal style="--d:2">Tech articles, SaaS websites, founder profiles, press features and social campaigns, sorted so you can jump straight to the kind of writing you need.</p>
+      <div data-reveal style="--d:3"><a class="btn" href="/samples/" data-magnetic>Browse writing samples <span class="arrow" aria-hidden="true">→</span></a></div>
+    </div>
+    <a class="credit" href={photos.typewriter.link} target="_blank" rel="noopener">Photo: {photos.typewriter.by}</a>
+  </section>
+
+  <!-- ============ HOW I WORK ============ -->
+  <section class="section" aria-labelledby="approach-title">
+    <div class="wrap approach">
+      <div class="approach-visual" data-reveal="scale">
+        <svg viewBox="0 0 300 300" class="ouro" aria-hidden="true">
+          <defs>
+            <linearGradient id="og" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e8664a" /><stop offset="1" stop-color="#e9a23b" /></linearGradient>
+          </defs>
+          <circle cx="150" cy="150" r="110" fill="none" stroke="url(#og)" stroke-width="22" stroke-linecap="round" stroke-dasharray="640 52" class="ouro-body" />
+          <circle cx="150" cy="150" r="70" fill="#0c1422" />
+          <text x="150" y="146" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="26" fill="#f5efe4">always</text>
+          <text x="150" y="174" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="26" fill="#e9a23b">evolving</text>
+        </svg>
+      </div>
+      <div>
+        <p class="eyebrow" data-reveal>How I work</p>
+        <h2 id="approach-title" class="split"><span class="line"><span>Like the Ouroboros:</span></span><span class="line" style="--i:1"><span><em>every project feeds the next.</em></span></span></h2>
+        <p class="lede soft" data-reveal style="--d:2">The serpent that renews itself is how I think about my career. Each challenge sharpens the next solution, and you get the benefit of every lesson.</p>
+        <ol class="principles">
+          <li data-reveal style="--d:1"><strong>Customer first.</strong> I start from what your buyer needs to hear, then work back to the message.</li>
+          <li data-reveal style="--d:2"><strong>Data before opinions.</strong> Keywords, analytics and competitor gaps decide the plan, not hunches.</li>
+          <li data-reveal style="--d:3"><strong>Creative with rigour.</strong> Copy that sounds human, structured so it is practical and scales.</li>
+          <li data-reveal style="--d:4"><strong>Agile and collaborative.</strong> Short cycles, open communication, and a team player with design, tech and CX.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="section dark grain" id="experience" aria-labelledby="exp-title">
+    <div class="wrap exp-grid">
+      <div class="exp-head">
+        <p class="eyebrow" data-reveal>Experience</p>
+        <h2 id="exp-title" class="split"><span class="line"><span>A decade of</span></span><span class="line" style="--i:1"><span><em>words that work.</em></span></span></h2>
+        <p class="soft" data-reveal style="--d:2">From reputation content for 20+ clients to leading SEO strategy at a SaaS company, and now my own studio.</p>
+        <a class="link-arrow" href={profile.linkedin} target="_blank" rel="noopener" data-reveal style="--d:3">Full profile on LinkedIn <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
+      <ol class="timeline">
+        {experience.map((e, i) => (
+          <li class="job" data-reveal>
+            <p class="job-period">{e.period}</p>
+            <h3>{e.role}</h3>
+            <p class="job-org">{e.link ? <a href={e.link}>{e.org}</a> : e.org} · {e.place}</p>
+            <ul class="soft">{e.points.map((p) => <li>{p}</li>)}</ul>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS & TOOLS ============ -->
+  <section class="section" aria-labelledby="skills-title">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Skills &amp; toolkit</p>
+      <h2 id="skills-title" class="split"><span class="line"><span>Writer’s instinct.</span></span><span class="line" style="--i:1"><span><em>Analyst’s toolkit.</em></span></span></h2>
+      <ul class="skill-cloud" aria-label="Skills">
+        {skills.map((s, i) => <li data-reveal="fade" style={`--d:${i % 6}`}>{s}</li>)}
+      </ul>
+      <div class="tool-grid">
+        {tools.map((t, i) => (
+          <div class="tool spot" data-reveal style={`--d:${i}`}>
+            <h3>{t.group}</h3>
+            <p class="soft">{t.items.join(' · ')}</p>
+          </div>
+        ))}
+      </div>
+      <div class="edu">
+        {education.map((e, i) => (
+          <div class="edu-item" data-reveal style={`--d:${i}`}>
+            <p class="edu-note">{e.note}</p>
+            <h3>{e.title}</h3>
+            <p class="soft">{e.place}</p>
+          </div>
+        ))}
+        <div class="edu-item" data-reveal style="--d:2">
+          <p class="edu-note">Certifications</p>
+          <ul class="soft cert">{certifications.map((c) => <li>{c}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STUDIO ============ -->
+  <section class="studio" aria-labelledby="studio-title">
+    <div class="wrap studio-inner spot" data-reveal>
+      <div>
+        <p class="eyebrow">Need a whole team?</p>
+        <h2 id="studio-title">Meet <em>Studio Ra Hu</em>, my digital marketing studio.</h2>
+      </div>
+      <div>
+        <p>When a project needs strategy, creative and technology together, the studio brings it under one roof, with me leading the work.</p>
+        <a class="btn btn-ink" href={profile.studio.url} target="_blank" rel="noopener" data-magnetic>Visit Studio Ra Hu <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact dark grain" id="contact" aria-labelledby="contact-title">
+    <div class="photo contact-photo" aria-hidden="true">
+      <img src={photos.delhi.src} alt="" loading="lazy" width="1600" height="1000" />
+    </div>
+    <div class="wrap contact-inner">
+      <p class="eyebrow" data-reveal>Let’s talk</p>
+      <h2 id="contact-title" class="split contact-title">
+        <span class="line"><span>Your competitors</span></span>
+        <span class="line" style="--i:1"><span>are already writing.</span></span>
+        <span class="line" style="--i:2"><span><em>Let’s out-write them.</em></span></span>
+      </h2>
+      <p class="lede soft" data-reveal style="--d:3">Tell me what you sell and who you sell it to. I’ll reply with where I’d start and what I’d expect it to change.</p>
+      <div class="contact-actions" data-reveal style="--d:4">
+        <a class="btn" href={`mailto:${profile.email}?subject=Project%20enquiry`} data-magnetic>Email me <span class="arrow" aria-hidden="true">→</span></a>
+        <button class="btn btn-ghost copy" type="button" data-copy={profile.email} data-magnetic><span class="copy-label">Copy email address</span></button>
+        <a class="btn btn-ghost" href={profile.linkedin} target="_blank" rel="noopener" data-magnetic>Connect on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
+      <p class="soft small" role="status" aria-live="polite" data-copy-status></p>
+      <p class="soft small">New Delhi, India · working with clients everywhere</p>
+    </div>
+    <a class="credit" href={photos.delhi.link} target="_blank" rel="noopener">Photo: {photos.delhi.by}</a>
+  </section>
+</Base>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
+      b.onclick = async () => {
+        const status = document.querySelector('[data-copy-status]');
+        const label = b.querySelector('.copy-label');
+        try {
+          await navigator.clipboard.writeText(b.dataset.copy!);
+          if (label) label.textContent = 'Copied ✓';
+          if (status) status.textContent = `Copied ${b.dataset.copy} to your clipboard.`;
+        } catch {
+          if (status) status.textContent = `Email: ${b.dataset.copy}`;
+        }
+        setTimeout(() => { if (label) label.textContent = 'Copy email address'; }, 2400);
+      };
+    });
+  });
+</script>
+
+<style>
+  /* HERO */
+  .hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 130px 0 90px; overflow: hidden; }
+  .glow { position: absolute; width: 900px; height: 900px; right: -200px; top: -200px; border-radius: 50%; background: radial-gradient(circle, rgba(233, 162, 59, .28), rgba(232, 102, 74, .08) 45%, transparent 70%); filter: blur(20px); animation: drift 14s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: translate(-120px, 80px) scale(1.1); } }
+  .hero-grid { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(30px, 5vw, 80px); align-items: center; }
+  .hero h1 { font-size: clamp(52px, 8.4vw, 124px); line-height: .98; margin: 22px 0 28px; font-weight: 400; }
+  .hero h1 :global(em) { color: var(--amber); }
+  .hl { color: var(--on-ink); font-weight: 700; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+  .proof { list-style: none; padding: 0; margin: 44px 0 0; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 14.5px; color: var(--on-ink-soft); }
+  .proof strong { color: var(--amber); }
+  .hero-visual { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
+  .hero-visual :global(.hero-ring) { position: absolute; inset: -4%; width: 108%; height: 108%; color: var(--on-ink-soft); }
+  .portrait { width: 76%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; position: relative; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .7), 0 0 0 8px rgba(233, 162, 59, .18); }
+  .portrait :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .chip { position: absolute; padding: 12px 16px; border-radius: 16px; background: rgba(245, 239, 228, .95); color: var(--ink); font-size: 13.5px; line-height: 1.3; font-weight: 600; box-shadow: 0 20px 40px -18px rgba(0, 0, 0, .6); animation: bob 6s ease-in-out infinite; }
+  .chip small { color: var(--text-soft); font-weight: 500; }
+  .chip .num { font: italic 600 22px/1 var(--serif); color: var(--coral); }
+  .chip-a { left: -4%; bottom: 14%; }
+  .chip-b { right: -4%; top: 10%; animation-delay: -3s; }
+  @keyframes bob { 50% { transform: translateY(-10px); } }
+  .scroll-cue { position: absolute; left: 50%; bottom: 26px; width: 26px; height: 42px; margin-left: -13px; border: 1.5px solid var(--on-ink-soft); border-radius: 20px; }
+  .scroll-cue span { position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--amber); animation: cue 1.8s var(--ease) infinite; }
+  @keyframes cue { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
+
+  .marquee-band { padding: 0 0 10px; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(40px, 6vw, 100px); align-items: start; }
+  .about-grid h2 :global(em) { color: var(--coral); }
+  .about-body { margin-top: 34px; }
+  .about-body a { text-decoration-color: var(--coral); text-underline-offset: 4px; font-weight: 700; }
+  .about-photo { aspect-ratio: 4 / 5; }
+  .quote { margin: -60px 0 0 -40px; position: relative; padding: 26px 28px; background: var(--ink); color: var(--on-ink); border-radius: var(--radius); max-width: 360px; box-shadow: 0 30px 60px -30px rgba(12, 20, 34, .6); }
+  .quote p { font: italic 400 21px/1.35 var(--serif); margin: 0 0 12px; }
+  .quote footer { font-size: 13px; color: var(--amber); font-weight: 700; letter-spacing: .04em; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: clamp(70px, 9vw, 120px); border-top: 1px solid var(--line-paper); }
+  .stat { padding: 34px 24px 0 0; border-right: 1px solid var(--line-paper); padding-left: 24px; }
+  .stat:first-child { padding-left: 0; }
+  .stat:last-child { border-right: 0; }
+  .stat-num { font: 400 clamp(46px, 5.4vw, 78px)/1 var(--serif); margin: 0 0 10px; letter-spacing: -.03em; }
+  .stat-num .suffix { color: var(--coral); }
+  .stat-label { font-size: 15px; max-width: 24ch; }
+
+  /* SECTION HEADS */
+  .head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 60px; margin-bottom: clamp(44px, 6vw, 80px); }
+  .head-row h2 { margin-top: 18px; }
+  .head-row h2 :global(em) { color: var(--amber); }
+  #work .head-row h2 :global(em) { color: var(--coral); }
+  .head-note { max-width: 40ch; margin: 0; }
+
+  /* SERVICES */
+  .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line-ink); border: 1px solid var(--line-ink); border-radius: var(--radius); overflow: hidden; }
+  .service { background: var(--ink); padding: 32px 26px 30px; display: flex; flex-direction: column; gap: 14px; transition: background .5s; }
+  .service:hover { background: var(--ink-2); }
+  .service-no { font: italic 400 15px/1 var(--serif); color: var(--amber); }
+  .service h3 { font-size: 23px; }
+  .service p { font-size: 15.5px; margin: 0; flex: 1; }
+  .tags { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags li { font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 99px; border: 1px solid var(--line-ink); color: var(--on-ink-soft); }
+
+  /* CASES */
+  .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .case { display: flex; flex-direction: column; text-decoration: none; border-radius: var(--radius); overflow: hidden; background: #fff; box-shadow: 0 1px 0 var(--line-paper), 0 30px 60px -40px rgba(12, 20, 34, .45); transition: transform .6s var(--ease), box-shadow .6s var(--ease); }
+  .case:hover { transform: translateY(-8px); box-shadow: 0 1px 0 var(--line-paper), 0 40px 70px -30px rgba(12, 20, 34, .45); }
+  .case-art { aspect-ratio: 4 / 3; overflow: hidden; }
+  .case-art :global(.art) { transition: transform 1s var(--ease); }
+  .case:hover .case-art :global(.art) { transform: scale(1.05); }
+  .case-body { padding: 26px 26px 30px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+  .case-meta { font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--coral); margin: 0; }
+  .case h3 { font-size: 24px; }
+  .case-results { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; font-size: 15px; color: var(--text-soft); flex: 1; }
+  .case-results strong { font: 600 19px var(--serif); color: var(--text); }
+  .case .link-arrow { align-self: start; font-size: 15px; }
+
+  /* SAMPLES BAND */
+  .samples-band { position: relative; overflow: hidden; padding: clamp(100px, 13vw, 180px) 0; }
+  .samples-photo { position: absolute; inset: 0; border-radius: 0; }
+  .samples-photo img { position: absolute; inset: -12% 0; height: 124%; opacity: .32; filter: grayscale(.3); transform: none; }
+  .samples-band::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--ink) 25%, rgba(12, 20, 34, .4)); }
+  .samples-inner { position: relative; z-index: 2; }
+  .samples-inner h2 { margin: 18px 0 24px; }
+  .samples-inner h2 :global(em) { color: var(--amber); }
+  .samples-inner .lede { margin-bottom: 34px; }
+  .samples-band > .credit, .contact > .credit { z-index: 3; }
+
+  /* APPROACH */
+  .approach { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(40px, 7vw, 110px); align-items: center; }
+  .approach h2 { margin: 18px 0 24px; }
+  .approach h2 :global(em) { color: var(--coral); }
+  .ouro { width: 100%; max-width: 440px; margin-inline: auto; display: block; }
+  .ouro-body { transform-origin: 150px 150px; animation: ouro 16s linear infinite; }
+  @keyframes ouro { to { transform: rotate(360deg); } }
+  .principles { list-style: none; counter-reset: p; padding: 0; margin: 30px 0 0; display: grid; gap: 0; }
+  .principles li { counter-increment: p; padding: 18px 0 18px 54px; border-top: 1px solid var(--line-paper); position: relative; color: var(--text-soft); }
+  .principles li::before { content: '0' counter(p); position: absolute; left: 0; top: 18px; font: italic 400 22px/1.2 var(--serif); color: var(--coral); }
+  .principles strong { color: var(--text); }
+
+  /* EXPERIENCE */
+  .exp-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(40px, 7vw, 110px); align-items: start; }
+  .exp-head { position: sticky; top: 120px; }
+  .exp-head h2 { margin: 18px 0 22px; }
+  .exp-head h2 :global(em) { color: var(--amber); }
+  .exp-head .link-arrow { color: var(--amber); margin-top: 10px; }
+  .timeline { list-style: none; padding: 0; margin: 0; border-left: 1px solid var(--line-ink); }
+  .job { position: relative; padding: 0 0 46px 34px; }
+  .job::before { content: ''; position: absolute; left: -6px; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 5px rgba(233, 162, 59, .18); }
+  .job-period { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--amber); margin: 0 0 8px; }
+  .job h3 { font-size: 26px; }
+  .job-org { margin: 6px 0 12px; font-weight: 600; }
+  .job-org a { text-decoration-color: var(--amber); text-underline-offset: 4px; }
+  .job ul { margin: 0; padding-left: 18px; font-size: 15.5px; }
+  .job li { margin-bottom: 6px; }
+
+  /* SKILLS */
+  .skill-cloud { list-style: none; padding: 0; margin: 40px 0 50px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .skill-cloud li { padding: 10px 18px; border-radius: 99px; border: 1px solid var(--line-paper); background: #fffaf2; font-weight: 600; font-size: 15px; transition: background .3s, color .3s, transform .4s var(--ease); }
+  .skill-cloud li:hover { background: var(--ink); color: var(--paper); transform: translateY(-3px); }
+  .tool-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .tool { padding: 26px; border-radius: var(--radius); background: var(--paper-2); }
+  .tool h3 { font-size: 21px; margin-bottom: 10px; }
+  .tool p { margin: 0; font-size: 15px; }
+  .edu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+  .edu-item { padding: 26px; border-radius: var(--radius); border: 1px solid var(--line-paper); }
+  .edu-note { font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--coral); margin: 0 0 10px; }
+  .edu-item h3 { font-size: 21px; margin-bottom: 6px; }
+  .edu-item p:last-child { margin: 0; font-size: 15px; }
+  .cert { margin: 0; padding-left: 18px; font-size: 15px; }
+
+  /* STUDIO */
+  .studio { padding: 0 0 clamp(80px, 10vw, 130px); }
+  .studio-inner { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: end; padding: clamp(32px, 5vw, 60px); border-radius: calc(var(--radius) * 1.4); background: linear-gradient(120deg, var(--amber), var(--amber-hi)); color: var(--ink); }
+  .studio-inner .eyebrow { color: var(--ink); }
+  .studio-inner h2 { font-size: clamp(32px, 4vw, 54px); margin-top: 14px; }
+  .studio-inner p { font-size: 17px; }
+
+  /* CONTACT */
+  .contact { position: relative; overflow: hidden; padding: clamp(110px, 14vw, 190px) 0; text-align: center; }
+  .contact-photo { position: absolute; inset: 0; border-radius: 0; }
+  .contact-photo img { opacity: .22; }
+  .contact::before { content: ''; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse at center, rgba(12, 20, 34, .55), var(--ink) 75%); }
+  .contact-inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+  .contact-title { font-size: clamp(42px, 7vw, 100px); margin: 20px 0 28px; font-weight: 400; }
+  .contact-title :global(em) { color: var(--amber); }
+  .contact .lede { margin-inline: auto; }
+  .contact-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin: 20px 0 18px; }
+  .small { font-size: 14px; margin: 4px 0; min-height: 1em; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1080px) {
+    .services { grid-template-columns: repeat(2, 1fr); }
+    .tool-grid { grid-template-columns: repeat(2, 1fr); }
+    .cases { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 900px) {
+    .hero { padding-top: 110px; }
+    .hero-grid, .about-grid, .approach, .exp-grid, .studio-inner { grid-template-columns: 1fr; }
+    .hero-visual { width: min(86%, 440px); margin: 10px auto 0; order: -1; }
+    .chip { font-size: 12px; padding: 9px 12px; }
+    .chip .num { font-size: 18px; }
+    .chip-a { left: -8%; } .chip-b { right: -8%; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat { padding: 26px 16px 26px 0 !important; border-right: 0; border-bottom: 1px solid var(--line-paper); }
+    .stat:nth-child(odd) { border-right: 1px solid var(--line-paper); }
+    .stat:nth-child(even) { padding-left: 16px !important; }
+    .quote { margin: -50px 0 0 16px; }
+    .exp-head { position: static; }
+    .edu { grid-template-columns: 1fr; }
+    .scroll-cue { display: none; }
+  }
+  @media (max-width: 640px) {
+    .services, .tool-grid, .cases { grid-template-columns: 1fr; }
+    .hero h1 { font-size: clamp(46px, 13vw, 64px); }
+    .stat-num { font-size: 40px; }
+    .contact-actions .btn { width: 100%; justify-content: center; }
+  }
+</style>

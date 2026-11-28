@@ -1,0 +1,32 @@
+---
+import { profile, photos } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer dark">
+  <div class="wrap foot">
+    <div>
+      <p class="big">Mayur Das</p>
+      <p class="soft">Content strategist, conversion copywriter and founder of <a href={profile.studio.url}>{profile.studio.name}</a>. Based in New Delhi, writing for brands everywhere.</p>
+    </div>
+    <ul class="foot-links">
+      <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+      <li><a href={profile.linkedin} rel="me noopener" target="_blank">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+      <li><a href="/samples/">Writing samples</a></li>
+    </ul>
+  </div>
+  <div class="wrap foot-base soft">
+    <span>© {year} Mayur Das</span>
+    <span>Photos from Unsplash by {Object.values(photos).map((p, i, a) => <>{<a href={p.link} target="_blank" rel="noopener">{p.by}</a>}{i < a.length - 1 ? ', ' : ''}</>)}.</span>
+  </div>
+</footer>
+<style>
+  .footer { padding: 70px 0 34px; border-top: 1px solid var(--line-ink); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; }
+  .foot > div { max-width: 46ch; }
+  .big { font: italic 400 34px/1 var(--serif); margin-bottom: 14px; }
+  .foot-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-weight: 600; }
+  .foot-links a, .foot a { text-decoration-color: var(--amber); text-underline-offset: 4px; }
+  .foot-links a { overflow-wrap: anywhere; }
+  .foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 50px; padding-top: 24px; border-top: 1px solid var(--line-ink); font-size: 13.5px; }
+  .foot-base a { color: inherit; }
+</style>
