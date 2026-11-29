@@ -1,7 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import { services, contactHref } from '../data/site';
+import { services, serviceCategories, serviceDetails, contactHref } from '../data/site';
+
+const byId = Object.fromEntries(services.map((s) => [s.id, s]));
+
+// "Sounds like you?" picker: a problem in the client's words, pointing at the service that fixes it.
+const symptoms = [
+  { text: 'Nobody finds us on Google.', to: 'seo' },
+  { text: 'We don’t know what to write next.', to: 'strategy' },
+  { text: 'People visit, but they don’t buy.', to: 'copy' },
+  { text: 'Our brand sounds different everywhere.', to: 'story' },
+  { text: 'Our posts get no reaction.', to: 'social' },
+  { text: 'Users get lost in our product.', to: 'ux' },
+  { text: 'We have data, but no answers.', to: 'data' },
+  { text: 'Our AI drafts all sound the same.', to: 'ai' },
+];
 
 const steps = [
   { name: 'Research', text: 'Your customers, your competitors and what people actually search for. Keyword research and SERP analysis come before a single headline.' },
@@ -9,6 +23,8 @@ const steps = [
   { name: 'Write', text: 'Website copy, articles and campaigns in your brand voice, edited and optimised for search before they go live.' },
   { name: 'Measure', text: 'Search Console, GA4 and your own sales numbers show what worked. The next round of content builds on it.' },
 ];
+
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <Base
   title="Content Marketing Services"
@@ -21,34 +37,97 @@ const steps = [
 >
   <PageHero eyebrow="Content marketing services">
     <Fragment slot="title">Content marketing <em>services</em></Fragment>
-    <p>SEO content strategy, website copywriting and the analytics to prove they worked. I work with businesses directly, as a freelancer.</p>
+    <p>Eight services in four groups, each one tied to the published work that shows it. I work with businesses directly, as a freelancer.</p>
   </PageHero>
 
-  <section class="section">
+  <!-- ============ PROBLEM PICKER ============ -->
+  <section class="pick" aria-labelledby="pick-title">
     <div class="wrap">
-      <div class="svc-list">
-        {services.map((s, i) => (
-          <article class="svc" id={s.id} data-reveal>
-            <span class="svc-no">{String(i + 1).padStart(2, '0')}</span>
-            <div>
-              <h2>{s.title}</h2>
-              <p class="soft">{s.body}</p>
-              <ul class="tags">{s.tags.map((t) => <li>{t}</li>)}</ul>
-            </div>
-            <a class="proof link-arrow" href={s.proof.href}>See it in practice: {s.proof.label} <span class="arrow" aria-hidden="true">→</span></a>
-          </article>
-        ))}
+      <div class="pick-head">
+        <p class="eyebrow" data-reveal>Where to start</p>
+        <h2 id="pick-title" class="split"><span class="line"><span>Which of these</span></span><span class="line" style="--i:1"><span><em>sounds like you?</em></span></span></h2>
       </div>
+      <ul class="pick-grid">
+        {symptoms.map((s, i) => (
+          <li data-reveal style={`--d:${i % 4}`}>
+            <a class="pick-card spot" href={`#${s.to}`}>
+              <span class="pick-q">“{s.text}”</span>
+              <span class="pick-a">{byId[s.to].title} <span class="arrow" aria-hidden="true">↓</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
+  <!-- ============ CATEGORY INDEX ============ -->
+  <nav class="cat-index" aria-label="Service groups" data-cat-index>
+    <div class="wrap cat-index-inner">
+      {serviceCategories.map((c, i) => (
+        <a href={`#${c.id}`} data-cat-link={c.id}><span class="ci-no">{pad(i + 1)}</span> {c.title}<span class="ci-bar" aria-hidden="true"></span></a>
+      ))}
+    </div>
+  </nav>
+
+  <!-- ============ CATEGORIES ============ -->
+  {serviceCategories.map((c, ci) => (
+    <section class={`cat ${ci % 2 ? 'alt' : ''}`} id={c.id} data-cat aria-labelledby={`cat-${c.id}`}>
+      <div class="wrap cat-grid">
+        <div class="cat-side">
+          <span class="cat-no" aria-hidden="true">{pad(ci + 1)}</span>
+          <p class="eyebrow" data-reveal>{c.name}</p>
+          <h2 id={`cat-${c.id}`} class="split"><span class="line"><span>{c.title}</span></span></h2>
+          <p class="soft cat-intro" data-reveal style="--d:2">{c.intro}</p>
+          <ul class="cat-toc" data-reveal style="--d:3">
+            {c.services.map((id) => <li><a href={`#${id}`}>{byId[id].title}</a></li>)}
+          </ul>
+        </div>
+
+        <div class="cat-cards">
+          {c.services.map((id, si) => {
+            const s = byId[id];
+            const d = serviceDetails[id];
+            return (
+              <article class="svc-card" id={id} data-reveal aria-labelledby={`t-${id}`}>
+                <p class="svc-kicker">{pad(ci + 1)}.{si + 1} · {s.tags.join(' · ')}</p>
+                <h3 id={`t-${id}`}>{s.title}</h3>
+                <p class="svc-problem"><span class="sr-only">The problem: </span>{d.problem}</p>
+                <div class="svc-cols">
+                  <div>
+                    <h4>What you get</h4>
+                    <ul class="checks">
+                      {d.deliverables.map((x, xi) => (
+                        <li style={`--k:${xi}`}>
+                          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="9" /><path d="M5.5 10.5l3 3 6-7" /></svg>
+                          {x}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div class="svc-proof">
+                    <h4>Where I’ve done it</h4>
+                    <p>{d.result}</p>
+                    <ul class="proof-links">
+                      {d.proofs.map((p) => <li><a href={p.href}>{p.label} <span class="arrow" aria-hidden="true">→</span></a></li>)}
+                    </ul>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <!-- ============ PROCESS ============ -->
   <section class="section dark grain" aria-labelledby="process-title">
     <div class="wrap">
       <p class="eyebrow" data-reveal>How a project runs</p>
       <h2 id="process-title" class="process-title" data-reveal>Four steps, <em>every time.</em></h2>
-      <ol class="process">
+      <ol class="process" data-reveal="fade">
         {steps.map((s, i) => (
-          <li data-reveal style={`--d:${i}`}><span>{String(i + 1).padStart(2, '0')}</span><h3>{s.name}</h3><p class="soft">{s.text}</p></li>
+          <li style={`--k:${i}`}><span class="p-dot" aria-hidden="true"></span><span class="p-no">{pad(i + 1)}</span><h3>{s.name}</h3><p class="soft">{s.text}</p></li>
         ))}
       </ol>
     </div>
@@ -56,35 +135,149 @@ const steps = [
 
   <section class="cta-mini">
     <div class="wrap">
-      <h2>Not sure which service you need?</h2>
+      <h2>Still not sure which one you need?<br /><em>Tell me the problem.</em></h2>
       <a class="btn btn-ink" href={contactHref} data-magnetic>Tell me about your project <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </section>
 </Base>
 
+<script>
+  // Highlight the service group currently on screen in the sticky index.
+  let spy: IntersectionObserver | undefined;
+  document.addEventListener('astro:page-load', () => {
+    spy?.disconnect();
+    const index = document.querySelector('[data-cat-index]');
+    if (!index) return;
+    const links = [...index.querySelectorAll<HTMLAnchorElement>('[data-cat-link]')];
+    spy = new IntersectionObserver((entries) => {
+      for (const en of entries) {
+        if (!en.isIntersecting) continue;
+        const id = (en.target as HTMLElement).id;
+        links.forEach((a) => {
+          const on = a.dataset.catLink === id;
+          a.classList.toggle('on', on);
+          if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+          if (on && index.scrollWidth > index.clientWidth) a.scrollIntoView({ block: 'nearest', inline: 'center' });
+        });
+      }
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('[data-cat]').forEach((el) => spy?.observe(el));
+  });
+</script>
+
 <style>
-  .lede a, .svc a { text-underline-offset: 4px; }
-  .svc-list { display: grid; gap: 0; border-top: 1px solid var(--line-paper); }
-  .svc { display: grid; grid-template-columns: 70px 1fr 300px; gap: 20px 40px; align-items: start; padding: 38px 0; border-bottom: 1px solid var(--line-paper); }
-  .svc-no { font: italic 400 26px/1 var(--serif); color: var(--coral); }
-  .svc h2 { font-size: clamp(26px, 2.6vw, 36px); margin-bottom: 10px; }
-  .svc p { margin: 0 0 14px; max-width: 60ch; }
-  .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .tags li { font-size: 12.5px; font-weight: 600; padding: 5px 11px; border-radius: 99px; border: 1px solid var(--line-paper); background: #fffaf2; }
-  .proof { font-size: 15px; color: var(--text); border: 0; text-decoration: underline; text-decoration-color: var(--coral); }
-  .process-title { font-size: clamp(36px, 5vw, 64px); margin: 18px 0 40px; }
+  /* ---------- Problem picker ---------- */
+  .pick { padding: clamp(70px, 9vw, 120px) 0 clamp(60px, 7vw, 90px); }
+  .pick-head h2 { font-size: clamp(36px, 5vw, 66px); margin: 16px 0 36px; }
+  .pick-head h2 :global(em) { color: var(--coral); }
+  .pick-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .pick-card { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; height: 100%; min-height: 168px; padding: 22px; border-radius: 18px; background: #fffaf2; border: 1px solid var(--line-paper); text-decoration: none; transition: transform .5s var(--ease), border-color .3s, background .4s, color .4s; }
+  .pick-q { font: italic 400 21px/1.3 var(--serif); }
+  .pick-a { font-size: 14px; font-weight: 700; color: var(--coral); display: flex; gap: 8px; align-items: center; }
+  .pick-a .arrow { transition: transform .4s var(--ease); }
+  .pick-card:hover { transform: translateY(-4px); background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+  .pick-card:hover .pick-a { color: var(--amber); }
+  .pick-card:hover .arrow { transform: translateY(4px); }
+
+  /* ---------- Sticky index of groups ---------- */
+  .cat-index { position: sticky; top: 0; z-index: 50; background: rgba(12, 20, 34, .94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: top .6s var(--ease); overflow-x: auto; scrollbar-width: none; }
+  .cat-index::-webkit-scrollbar { display: none; }
+  :global(body:has(.nav.scrolled:not(.hide))) .cat-index { top: 84px; }
+  .cat-index-inner { display: flex; gap: 6px; }
+  .cat-index a { position: relative; flex: 1 0 auto; padding: 18px 14px 20px; color: var(--on-ink-soft); text-decoration: none; font-weight: 700; font-size: 15px; white-space: nowrap; transition: color .3s; }
+  .cat-index a:hover, .cat-index a.on { color: var(--on-ink); }
+  .ci-no { font: italic 400 15px var(--serif); color: var(--amber); margin-right: 4px; }
+  .ci-bar { position: absolute; left: 14px; right: 14px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--amber); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+  .cat-index a.on .ci-bar { transform: scaleX(1); }
+
+  /* ---------- Groups ---------- */
+  .cat { padding: clamp(80px, 10vw, 140px) 0; scroll-margin-top: 80px; position: relative; overflow: clip; }
+  .cat.alt { background: var(--paper-2); }
+  .cat-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 40px 72px; align-items: start; }
+  .cat-side { position: sticky; top: 170px; }
+  .cat-no { display: block; font: italic 300 clamp(110px, 14vw, 200px)/.8 var(--serif); color: transparent; -webkit-text-stroke: 1.5px var(--coral); opacity: .55; margin-bottom: 22px; }
+  .cat-side h2 { font-size: clamp(44px, 5.6vw, 80px); margin: 14px 0 18px; }
+  .cat-intro { font-size: 18px; max-width: 34ch; }
+  .cat-toc { list-style: none; padding: 0; margin: 26px 0 0; border-top: 1px solid var(--line-paper); }
+  .cat-toc a { display: block; padding: 12px 0; border-bottom: 1px solid var(--line-paper); text-decoration: none; font-weight: 600; transition: color .3s, padding .4s var(--ease); }
+  .cat-toc a:hover { color: var(--coral); padding-left: 8px; }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) and (min-width: 901px) {
+      .cat-no { animation: drift linear both; animation-timeline: view(); }
+      @keyframes drift { from { transform: translateY(40px); opacity: .2; } to { transform: translateY(-40px); opacity: .7; } }
+    }
+  }
+
+  .cat-cards { display: grid; gap: 22px; }
+  .svc-card { padding: clamp(26px, 3vw, 40px); border-radius: var(--radius); background: #fffaf2; border: 1px solid var(--line-paper); scroll-margin-top: 170px; box-shadow: 0 30px 60px -50px rgba(12, 20, 34, .5); }
+  .cat.alt .svc-card { background: var(--paper); }
+  .svc-card:target { animation: flash 2.2s var(--ease); }
+  @keyframes flash { 0%, 30% { border-color: var(--amber); box-shadow: 0 0 0 6px rgba(233, 162, 59, .3); } 100% { box-shadow: 0 30px 60px -50px rgba(12, 20, 34, .5); } }
+  .svc-kicker { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-soft); margin-bottom: 12px; }
+  .svc-card h3 { font-size: clamp(28px, 3vw, 40px); margin-bottom: 18px; }
+  .svc-problem { font: italic 400 clamp(19px, 1.7vw, 22px)/1.45 var(--serif); padding-left: 20px; border-left: 3px solid var(--coral); margin-bottom: 30px; max-width: 46ch; }
+  .svc-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 36px; }
+  .svc-card h4 { font: 700 12.5px/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--coral); margin: 0 0 14px; }
+
+  .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 11px; }
+  .checks li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; align-items: start; font-size: 16px; line-height: 1.5; }
+  .checks svg { margin-top: 2px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .checks circle { stroke: var(--line-paper); stroke-width: 1.5; }
+  .checks path { stroke: var(--coral); stroke-width: 2.2; stroke-dasharray: 16; stroke-dashoffset: 0; }
+  .js .svc-card .checks path { stroke-dashoffset: 16; transition: stroke-dashoffset .7s var(--ease); transition-delay: calc(var(--k, 0) * 120ms + 400ms); }
+  .js .svc-card.is-in .checks path { stroke-dashoffset: 0; }
+
+  .svc-proof { padding: 22px; border-radius: 16px; background: var(--ink); color: var(--on-ink); }
+  .svc-proof h4 { color: var(--amber); }
+  .svc-proof p { font-size: 15.5px; line-height: 1.6; color: var(--on-ink-soft); margin-bottom: 16px; }
+  .proof-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .proof-links a { display: flex; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line-ink); color: var(--on-ink); text-decoration: none; font-weight: 700; font-size: 14.5px; transition: background .3s, color .3s, border-color .3s; }
+  .proof-links a:hover { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+  .proof-links .arrow { transition: transform .4s var(--ease); }
+  .proof-links a:hover .arrow { transform: translateX(4px); }
+
+  /* ---------- Process ---------- */
+  .process-title { font-size: clamp(36px, 5vw, 64px); margin: 18px 0 50px; }
   .process-title em { color: var(--amber); }
-  .process { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .process li { padding: 26px; border-radius: var(--radius); border: 1px solid var(--line-ink); }
-  .process span { font: italic 400 18px var(--serif); color: var(--amber); }
+  .process { position: relative; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .process::before { content: ''; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: var(--amber); transform-origin: left; }
+  .process li { position: relative; padding: 38px 26px 26px 0; }
+  .p-dot { position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--ink); border: 2px solid var(--amber); }
+  .p-no { font: italic 400 18px var(--serif); color: var(--amber); }
   .process h3 { margin: 10px 0 8px; }
   .process p { margin: 0; font-size: 15.5px; }
-  .cta-mini { padding: 70px 0; }
+  .js .process::before { transform: scaleX(0); transition: transform 1.6s var(--ease); }
+  .js .process.is-in::before { transform: scaleX(1); }
+  .js .process li { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--k) * 260ms + 200ms); }
+  .js .process.is-in li { opacity: 1; transform: none; }
+  .js .process .p-dot { transform: scale(0); transition: transform .6s var(--ease), background .6s; transition-delay: calc(var(--k) * 260ms + 300ms); }
+  .js .process.is-in .p-dot { transform: scale(1); background: var(--amber); }
+
+  .cta-mini { padding: 80px 0; }
   .cta-mini .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
   .cta-mini h2 { font-size: clamp(28px, 3.6vw, 44px); }
-  @media (max-width: 900px) {
-    .svc { grid-template-columns: 1fr; gap: 12px; }
-    .process { grid-template-columns: 1fr 1fr; }
+  .cta-mini em { color: var(--coral); }
+
+  @media (max-width: 1080px) {
+    .pick-grid { grid-template-columns: repeat(2, 1fr); }
+    .svc-cols { grid-template-columns: 1fr; }
   }
-  @media (max-width: 560px) { .process { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) {
+    .cat-grid { grid-template-columns: 1fr; }
+    .cat-side { position: static; }
+    .cat-no { font-size: 96px; margin-bottom: 10px; }
+    .process { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+    .process::before { display: none; }
+  }
+  @media (max-width: 560px) {
+    .pick-grid { grid-template-columns: 1fr; }
+    .pick-card { min-height: 0; }
+    .process { grid-template-columns: 1fr; }
+    .cat-index a { flex: 0 0 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .svc-card .checks path { stroke-dashoffset: 0; }
+    .js .process li, .js .process .p-dot { opacity: 1; transform: none; }
+  }
 </style>

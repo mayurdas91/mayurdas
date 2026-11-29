@@ -30,61 +30,134 @@ export const stats = [
 export const services = [
   {
     id: 'strategy',
-    proof: { label: 'The Custom Craft case study', href: '/work/the-custom-craft/' },
     title: 'Data-driven content strategy',
     body: 'Roadmaps built on keyword research, competitor gaps and your own analytics, so every piece has a job in the funnel, from first search to signed deal.',
     tags: ['Content roadmaps', 'Topical authority', 'TOFU · MOFU · BOFU'],
   },
   {
     id: 'seo',
-    proof: { label: 'SEO results at Cyntra: +20 domain authority', href: '/about/#experience' },
     title: 'SEO that compounds',
     body: 'On-page, technical and link-building work that turns your website into an asset that keeps earning traffic long after the campaign ends.',
     tags: ['On-page & technical SEO', 'SERP analysis', 'Link building'],
   },
   {
     id: 'copy',
-    proof: { label: 'Website copy samples', href: '/samples/#web' },
     title: 'Sales & conversion copy',
     body: 'Landing pages, product pages, ads and emails written to move a reader to act. Clear promise, real proof, one next step.',
     tags: ['Landing pages', 'Ad copy', 'Email & newsletters'],
   },
   {
     id: 'story',
-    proof: { label: 'Kaeppra case study', href: '/work/kaeppra/' },
     title: 'Brand voice & storytelling',
     body: 'A name, a voice and a story people repeat. I have named brands, set their tone, and kept it consistent across digital, print and the shop sign.',
     tags: ['Naming', 'Brand voice', 'Thought leadership'],
   },
   {
     id: 'ux',
-    proof: { label: 'UX writing for Business Roam', href: '/about/#experience' },
     title: 'UX writing & product communication',
     body: 'Interfaces, onboarding and help content that make complex products feel simple, tested with real users before they ship.',
     tags: ['UX writing', 'Whitepapers', 'Case studies'],
   },
   {
     id: 'social',
-    proof: { label: 'Social media samples', href: '/samples/#social' },
     title: 'Social media strategy',
     body: 'Platform-native copy and campaign calendars for LinkedIn, Instagram and Facebook that sound like you and give people a reason to stop scrolling.',
     tags: ['Campaigns', 'Editorial calendars', 'Platform copy'],
   },
   {
     id: 'data',
-    proof: { label: 'Kaeppra inventory dashboard', href: '/work/kaeppra/' },
     title: 'Analytics, dashboards & reporting',
     body: 'From raw spreadsheets to a dashboard that shows where your money works and where it is stuck. Data cleaning, visualisation and plain-English reports.',
     tags: ['Data preprocessing', 'Dashboards', 'Performance reporting'],
   },
   {
     id: 'ai',
-    proof: { label: 'AI-assisted workflows at Cyntra', href: '/about/#experience' },
     title: 'AI-powered content workflows',
     body: 'Custom GPTs, prompt systems and editorial workflows with Claude and ChatGPT that speed up research and production without losing a human voice.',
     tags: ['Prompt engineering', 'Custom GPTs', 'Workflow automation'],
   },
 ];
+
+// The services page groups the services above and goes deeper on each one.
+// Every "result" line is a fact from the resume or a case study. Do not add numbers that aren't there.
+type Proof = { label: string; href: string };
+export const serviceCategories: {
+  id: string; name: string; title: string; intro: string; services: string[];
+}[] = [
+  {
+    id: 'found', name: 'Search & strategy', title: 'Get found',
+    intro: 'For a good business with a website that the right people never reach.',
+    services: ['strategy', 'seo'],
+  },
+  {
+    id: 'chosen', name: 'Copy & brand', title: 'Get chosen',
+    intro: 'For when people do arrive, but leave without acting, or can’t tell you apart from the next tab.',
+    services: ['copy', 'story', 'social'],
+  },
+  {
+    id: 'understood', name: 'Product & UX writing', title: 'Get understood',
+    intro: 'For software that does more than its screens manage to explain.',
+    services: ['ux'],
+  },
+  {
+    id: 'measured', name: 'Analytics & AI', title: 'Know what worked',
+    intro: 'For teams that want numbers they can act on, and a faster way to make content that still sounds human.',
+    services: ['data', 'ai'],
+  },
+];
+
+export const serviceDetails: Record<string, {
+  problem: string; deliverables: string[]; result: string; proofs: Proof[];
+}> = {
+  strategy: {
+    problem: 'You publish regularly but can’t say which pieces bring in customers. Or you’re starting from nothing and don’t know what to write first.',
+    deliverables: ['Keyword, audience and competitor research', 'Topic clusters mapped to each stage of the funnel', 'A content calendar with a brief for every piece', 'Site structure and internal linking plan'],
+    result: 'For The Custom Craft, a 3D printing business, I researched the subject, planned the site and wrote the blogs. Website visits rose 46% and customer conversion improved 22%.',
+    proofs: [{ label: 'The Custom Craft case study', href: '/work/the-custom-craft/' }, { label: 'Tech & SaaS articles', href: '/samples/#tech' }],
+  },
+  seo: {
+    problem: 'Your pages exist, but they sit on page three, and paid ads are the only traffic that ever shows up.',
+    deliverables: ['On-page work: titles, headings, meta and internal links', 'Technical checks: indexing, speed and structured data', 'SERP analysis for every target keyword', 'Links earned with content worth citing'],
+    result: 'At Cyntra Techlabs, my SEO-led content roadmap raised domain authority by 20+ points and brought a 30% increase in footfall.',
+    proofs: [{ label: 'My Cyntra role', href: '/about/#experience' }, { label: 'Tech & SaaS articles', href: '/samples/#tech' }],
+  },
+  copy: {
+    problem: 'Visitors land, scroll and leave. The page explains what you do, but never gives them a reason to act today.',
+    deliverables: ['Homepage, landing and product pages', 'Ad copy for search and social', 'Email sequences and newsletters', 'Headline and call-to-action variants to A/B test'],
+    result: 'A newsletter campaign I led at Cyntra Techlabs won 2,000+ subscribers in a single day.',
+    proofs: [{ label: 'Website copy samples', href: '/samples/#web' }, { label: 'PR and profile features', href: '/samples/#pr' }],
+  },
+  story: {
+    problem: 'Your brand sounds different on every channel. Or it doesn’t have a name and a voice yet.',
+    deliverables: ['Brand naming', 'A tone of voice guide your team can follow', 'Brand story and About page', 'Thought leadership articles and founder profiles'],
+    result: 'For Kaeppra, a Delhi retailer, I created the name, the identity and the shop signage, and the business now has 11 more stable leads.',
+    proofs: [{ label: 'Kaeppra case study', href: '/work/kaeppra/' }, { label: 'Hospital newsletter case study', href: '/work/hospital-communication/' }],
+  },
+  social: {
+    problem: 'You post because you feel you should, and the posts sound like everybody else’s.',
+    deliverables: ['Platform-native copy for LinkedIn, Instagram and Facebook', 'Campaign concepts with a clear goal', 'Monthly editorial calendars'],
+    result: 'At Let’s Build Brands Media, I wrote 100+ social posts and ran 30+ campaigns for luxury jewellery, tech, education, furniture and lifestyle brands.',
+    proofs: [{ label: 'Social media samples', href: '/samples/#social' }],
+  },
+  ux: {
+    problem: 'Your product is powerful, but users get stuck at sign-up, and your sales team keeps explaining the same feature.',
+    deliverables: ['Interface copy, onboarding flows and error messages', 'Help content and product walkthroughs', 'Whitepapers and customer case studies', 'Support for functional and usability testing'],
+    result: 'For Business Roam, a B2B travel and expense SaaS platform, I wrote 10+ web pages and worked on UX writing and usability testing for the web app.',
+    proofs: [{ label: 'My Business Roam role', href: '/about/#experience' }, { label: 'Website copy samples', href: '/samples/#web' }],
+  },
+  data: {
+    problem: 'Your numbers live in a dozen spreadsheets, and nobody can say which products are paying their way.',
+    deliverables: ['Data cleaning and preprocessing', 'Dashboards in Excel or your BI tool', 'Pricing and inventory analysis', 'Monthly reports in plain English'],
+    result: 'For Kaeppra, I built an Excel inventory system and a dashboard that shows where capital is stuck. It saves the team about 6 hours across operations.',
+    proofs: [{ label: 'Kaeppra case study', href: '/work/kaeppra/' }],
+  },
+  ai: {
+    problem: 'Your team wants to use AI, but the drafts come out generic, and fixing them takes longer than writing from scratch.',
+    deliverables: ['Custom GPTs set up with your brand voice', 'Prompt libraries for research, briefs and drafts', 'Editorial workflows with human review built in'],
+    result: 'At Cyntra Techlabs, I ran whitepapers, case studies and UX copy through AI-assisted editorial workflows with Claude and ChatGPT. My MBA is in AI and machine learning.',
+    proofs: [{ label: 'My Cyntra role', href: '/about/#experience' }],
+  },
+};
 
 export const experience = [
   {
