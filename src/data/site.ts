@@ -13,6 +13,10 @@ export const profile = {
 
 export const mailto = `mailto:${profile.email}?subject=${encodeURIComponent('Project enquiry')}`;
 
+// Every "Start a project" / "Let's talk" button goes to the contact form on the home page.
+export const contactHref = '/#contact';
+export const contactForm = { accessKey: '06fa9171-f2aa-4032-a78f-e2858fab7919' };
+
 export const stats = [
   { value: 10, suffix: '+', label: 'Years writing for brands' },
   { value: 120, suffix: '+', label: 'Projects delivered' },

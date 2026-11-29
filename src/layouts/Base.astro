@@ -2,7 +2,6 @@
 import { ClientRouter } from 'astro:transitions';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import MailFallback from '../components/MailFallback.astro';
 import { profile } from '../data/site';
 import '@fontsource-variable/fraunces/full.css';
 import '@fontsource-variable/fraunces/full-italic.css';
@@ -49,7 +48,6 @@ const ogImage = new URL('/og.jpg', Astro.site);
       <slot />
     </main>
     <Footer />
-    <MailFallback />
 
     <script>
       const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;

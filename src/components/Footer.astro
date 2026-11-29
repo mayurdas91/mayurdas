@@ -1,5 +1,5 @@
 ---
-import { profile, photos, mailto } from '../data/site';
+import { profile, photos, contactHref } from '../data/site';
 const year = new Date().getFullYear();
 ---
 <footer class="footer dark">
@@ -9,7 +9,8 @@ const year = new Date().getFullYear();
       <p class="soft">Content strategist, conversion copywriter and founder of <a href={profile.studio.url}>{profile.studio.name}</a>. Based in New Delhi, writing for brands everywhere.</p>
     </div>
     <ul class="foot-links">
-      <li><a href={mailto}>{profile.email}</a></li>
+      <li><a href={contactHref}>Send me a message</a></li>
+      <li class="soft">{profile.email}</li>
       <li><a href={profile.linkedin} rel="me noopener" target="_blank">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
       <li><a href="/samples/">Writing samples</a></li>
     </ul>
