@@ -23,8 +23,6 @@ export const contactForm = { accessKey: '06fa9171-f2aa-4032-a78f-e2858fab7919' }
 export const stats = [
   { value: 10, suffix: '+', label: 'Years writing for brands' },
   { value: 120, suffix: '+', label: 'Projects delivered' },
-  { value: 20, suffix: '+', label: 'Points of domain authority gained for one tech brand' },
-  { value: 2000, suffix: '+', label: 'Newsletter subscribers won in a single day' },
 ];
 
 export const services = [
