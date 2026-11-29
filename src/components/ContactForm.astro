@@ -62,13 +62,15 @@ import { contactForm } from '../data/site';
           body: JSON.stringify(Object.fromEntries(new FormData(form))),
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.success) throw new Error(data.message || 'Send failed');
+        if (!res.ok || !data.success) throw new Error(`${res.status} ${data.message || res.statusText || 'Send failed'}`);
         form.reset();
         status.textContent = 'Thank you! Your message is in my inbox. I’ll reply within 24 hours.';
         status.classList.add('ok');
         label.textContent = 'Sent ✓';
-      } catch {
-        status.textContent = 'Sorry, that didn’t go through. Please try again, or message me on LinkedIn.';
+      } catch (err) {
+        console.error('Contact form error:', err);
+        const reason = err instanceof Error ? err.message : String(err);
+        status.textContent = `Sorry, that didn’t go through (${reason}). Please try again, or message me on LinkedIn.`;
         status.classList.add('err');
         label.textContent = 'Send message';
       } finally {
