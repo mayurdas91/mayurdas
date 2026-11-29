@@ -41,7 +41,7 @@ import { contactForm, services } from '../data/site';
     <span>Budget <em class="opt">(optional)</em></span>
     <input name="budget" type="text" maxlength="120" />
   </label>
-  <p class="next"><strong>What happens next:</strong> I read every enquiry myself and reply by email with where I would start and what I would expect it to change.</p>
+  <p class="next"><strong>What happens next:</strong> I read every enquiry myself and reply by email within 24 hours, with where I would start and what I would expect it to change.</p>
   <div class="send-row">
     <button class="btn" type="submit" data-magnetic><span class="send-label">Send message</span> <span class="arrow" aria-hidden="true">→</span></button>
     <p class="cform-status" role="status" aria-live="polite" data-cform-status></p>
@@ -79,7 +79,7 @@ import { contactForm, services } from '../data/site';
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.success) throw new Error(data.message || 'Send failed');
         form.reset();
-        status.textContent = 'Thank you! Your message is in my inbox. I’ll get back to you soon.';
+        status.textContent = 'Thank you! Your message is in my inbox. I’ll reply within 24 hours.';
         status.classList.add('ok');
         label.textContent = 'Sent ✓';
       } catch {
