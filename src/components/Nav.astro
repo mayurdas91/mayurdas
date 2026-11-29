@@ -1,4 +1,5 @@
 ---
+import { mailto } from '../data/site';
 const links = [
   { href: '/#about', label: 'About' },
   { href: '/#services', label: 'Services' },
@@ -16,7 +17,7 @@ const links = [
     <nav aria-label="Main">
       <ul class="nav-links" id="nav-menu">
         {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-        <li class="nav-cta-li"><a class="btn nav-cta" href="/#contact">Let's talk</a></li>
+        <li class="nav-cta-li"><a class="btn nav-cta" href={mailto}>Let's talk</a></li>
       </ul>
     </nav>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">

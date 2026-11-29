@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import Ring from '../components/Ring.astro';
 import CaseArt from '../components/CaseArt.astro';
 import portrait from '../assets/mayur-das.jpg';
-import { profile, stats, services, experience, sectors, skills, tools, education, certifications, photos } from '../data/site';
+import { profile, mailto, stats, services, experience, sectors, skills, tools, education, certifications, photos } from '../data/site';
 import { sampleCount } from '../data/samples';
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
@@ -25,7 +25,7 @@ const split = (s: string) => s.split('|');
           I’m <strong class="hl">Mayur Das</strong>. For more than ten years I’ve written the words that get SaaS, fintech, edtech, healthcare and consumer brands found on Google, trusted by readers and chosen over the competition.
         </p>
         <div class="hero-cta" data-reveal style="--d:5">
-          <a class="btn" href="#contact" data-magnetic>Start a project <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href={mailto} data-magnetic>Start a project <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="#work" data-magnetic>See the results</a>
         </div>
         <ul class="proof" data-reveal style="--d:6" aria-label="Highlights">
@@ -270,7 +270,7 @@ const split = (s: string) => s.split('|');
       </h2>
       <p class="lede soft" data-reveal style="--d:3">Tell me what you sell and who you sell it to. I’ll reply with where I’d start and what I’d expect it to change.</p>
       <div class="contact-actions" data-reveal style="--d:4">
-        <a class="btn" href={`mailto:${profile.email}?subject=Project%20enquiry`} data-magnetic>Email me <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href={mailto} data-magnetic>Email me <span class="arrow" aria-hidden="true">→</span></a>
         <button class="btn btn-ghost copy" type="button" data-copy={profile.email} data-magnetic><span class="copy-label">Copy email address</span></button>
         <a class="btn btn-ghost" href={profile.linkedin} target="_blank" rel="noopener" data-magnetic>Connect on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
       </div>

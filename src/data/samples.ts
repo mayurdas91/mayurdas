@@ -70,11 +70,9 @@ export const sampleGroups: SampleGroup[] = [
         ],
       },
       {
-        name: 'Tech news & reviews',
+        name: 'ILoveFreeSoftware',
+        note: 'Software reviews and how-tos',
         items: [
-          { title: 'Google Bard takes on ChatGPT with personalisation and AR', source: 'mayurdas.com', url: 'https://www.mayurdas.com/google-bard-the-new-ai-chatbot-on-the-block-taking-on-chatgpt-with-personalization-and-augmented-reality-capabilities' },
-          { title: 'iPhone 15 Pro and Pro Max prices may jump for the first time since 2017', source: 'mayurdas.com', url: 'https://www.mayurdas.com/iphone-15-pro-and-pro-max-prices-may-jump-for-the-first-time-since-2017-says-macrumors-report' },
-          { title: 'Travel management companies bolstered by the HelloGbye and Sabre integration', source: 'mayurdas.com', url: 'https://www.mayurdas.com/travel-management-companies-will-soon-be-bolstered-by-hellogbye-and-sabre-integration' },
           { title: 'Author page: software reviews and how-tos', source: 'ilovefreesoftware.com', url: 'https://www.ilovefreesoftware.com/author/mayur_ilfs' },
         ],
       },

@@ -11,6 +11,8 @@ export const profile = {
     'Mayur Das is a content strategist and conversion copywriter with 10+ years across SaaS, fintech, edtech, healthcare and consumer brands. SEO, full-funnel content and AI-powered marketing from New Delhi.',
 };
 
+export const mailto = `mailto:${profile.email}?subject=${encodeURIComponent('Project enquiry')}`;
+
 export const stats = [
   { value: 10, suffix: '+', label: 'Years writing for brands' },
   { value: 120, suffix: '+', label: 'Projects delivered' },

@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import CaseArt from '../../components/CaseArt.astro';
+import { mailto } from '../../data/site';
 
 export async function getStaticPaths() {
   const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
@@ -62,7 +63,7 @@ const d = entry.data;
   <section class="cta-mini">
     <div class="wrap">
       <h2>Want results like these?</h2>
-      <a class="btn btn-ink" href="/#contact" data-magnetic>Let’s talk about your project <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn-ink" href={mailto} data-magnetic>Let’s talk about your project <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </section>
 </Base>
