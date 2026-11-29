@@ -7,13 +7,13 @@ import { profile, experience, sectors, education, certifications, tools, contact
 ---
 <Base
   title="About Me: Freelance Content Strategist"
-  description="About Mayur Das: freelance content strategist and conversion copywriter in New Delhi with 10+ years in SEO, SaaS content, website copy and content marketing. Founder of Studio Ra Hu."
+  description="About Mayur Das: freelance content strategist and conversion copywriter in New Delhi with 10+ years in SEO, SaaS content, website copy and content marketing."
   crumbs={[{ name: 'About', href: '/about/' }]}
   schema={[{ '@type': 'ProfilePage', '@id': 'https://mayurdas.vercel.app/about/', url: 'https://mayurdas.vercel.app/about/', name: 'About Mayur Das', mainEntity: { '@id': 'https://mayurdas.vercel.app/#person' } }]}
 >
   <PageHero eyebrow="About Mayur Das">
     <Fragment slot="title">Writer by trade. <em>Strategist by habit.</em></Fragment>
-    <p>I’m Mayur Das, a freelance content strategist and conversion copywriter based in New Delhi, and the founder of Studio Ra Hu. I’ve been writing for businesses since 2015.</p>
+    <p>I’m Mayur Das, a freelance content strategist and conversion copywriter based in New Delhi. I’ve been writing for businesses since 2015.</p>
   </PageHero>
 
   <section class="section">
@@ -84,7 +84,6 @@ import { profile, experience, sectors, education, certifications, tools, contact
             <div><dt>Role</dt><dd>{profile.role}</dd></div>
             <div><dt>Based in</dt><dd>{profile.location}</dd></div>
             <div><dt>Experience</dt><dd>10+ years, since 2015</dd></div>
-            <div><dt>Founder of</dt><dd><a href={profile.studio.url}>{profile.studio.name}</a></dd></div>
             <div><dt>Education</dt><dd>{education.map((e) => <span class="block">{e.title}</span>)}</dd></div>
             <div><dt>Certifications</dt><dd>{certifications.map((c) => <span class="block">{c}</span>)}</dd></div>
             <div><dt>Tools</dt><dd>{tools.slice(0, 2).flatMap((t) => t.items).slice(0, 8).join(', ')}</dd></div>

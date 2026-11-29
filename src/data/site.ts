@@ -88,16 +88,6 @@ export const services = [
 
 export const experience = [
   {
-    role: 'Founder',
-    org: 'Studio Ra Hu',
-    place: 'New Delhi',
-    period: 'Now',
-    points: [
-      'Building a digital marketing studio that brings strategy, creative and technology under one roof for growing brands.',
-    ],
-    link: 'https://studio-ra-hu.vercel.app/',
-  },
-  {
     role: 'Freelance Content Strategist & Analytics Consultant',
     org: 'Self-employed',
     place: 'Delhi',

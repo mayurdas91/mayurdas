@@ -30,10 +30,8 @@ const graph: Record<string, unknown>[] = [
     address: { '@type': 'PostalAddress', addressLocality: 'New Delhi', addressCountry: 'IN' },
     knowsAbout: ['Content strategy', 'Search engine optimisation', 'Conversion copywriting', 'Website copywriting', 'Content marketing', 'UX writing', 'B2B and SaaS content'],
     alumniOf: education.map((e) => ({ '@type': 'CollegeOrUniversity', name: e.place.split(',')[0] })),
-    worksFor: { '@id': `${profile.studio.url}#organization` },
     sameAs: profile.profiles,
   },
-  { '@type': 'Organization', '@id': `${profile.studio.url}#organization`, name: profile.studio.name, url: profile.studio.url, founder: { '@id': personId } },
   ...(crumbs?.length ? [{
     '@type': 'BreadcrumbList',
     itemListElement: [{ name: 'Home', href: '/' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.href, site).href })),
