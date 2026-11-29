@@ -3,6 +3,7 @@ import { Picture } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import CaseArt from '../components/CaseArt.astro';
+import Ouroboros from '../components/Ouroboros.astro';
 import portrait from '../assets/mayur-das-cutout.png';
 import ContactForm from '../components/ContactForm.astro';
 import { profile, contactHref, stats, services, experience, sectors, skills, tools, education, certifications, photos } from '../data/site';
@@ -90,10 +91,17 @@ const split = (s: string) => s.split('|');
 
     <div class="wrap stats" role="list">
       {stats.map((s, i) => (
-        <div class="stat" role="listitem" data-reveal style={`--d:${i}`}>
-          <p class="stat-num"><span data-count={s.value}>{s.value.toLocaleString('en-IN')}</span><span class="suffix">{s.suffix}</span></p>
-          <p class="stat-label soft">{s.label}</p>
-        </div>
+        <>
+          {i > 0 && <span class="stat-sep" aria-hidden="true">✦</span>}
+          <div class="stat" role="listitem" data-reveal="scale" style={`--d:${i * 2}`}>
+            <p class="stat-num">
+              <span class="stat-ghost" aria-hidden="true">{s.value.toLocaleString('en-IN')}<span class="suffix">{s.suffix}</span></span>
+              <span data-count={s.value}>{s.value.toLocaleString('en-IN')}</span><span class="suffix">{s.suffix}</span>
+            </p>
+            <svg class="stat-line" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3,8 C50,2 120,2 197,7" /></svg>
+            <p class="stat-label soft">{s.label}</p>
+          </div>
+        </>
       ))}
     </div>
   </section>
@@ -169,15 +177,7 @@ const split = (s: string) => s.split('|');
   <section class="section" aria-labelledby="approach-title">
     <div class="wrap approach">
       <div class="approach-visual" data-reveal="scale">
-        <svg viewBox="0 0 300 300" class="ouro" aria-hidden="true">
-          <defs>
-            <linearGradient id="og" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e8664a" /><stop offset="1" stop-color="#e9a23b" /></linearGradient>
-          </defs>
-          <circle cx="150" cy="150" r="110" fill="none" stroke="url(#og)" stroke-width="22" stroke-linecap="round" stroke-dasharray="640 52" class="ouro-body" />
-          <circle cx="150" cy="150" r="70" fill="#0c1422" />
-          <text x="150" y="146" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="26" fill="#f5efe4">always</text>
-          <text x="150" y="174" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="26" fill="#e9a23b">evolving</text>
-        </svg>
+        <Ouroboros />
       </div>
       <div>
         <p class="eyebrow" data-reveal>How I work</p>
@@ -369,13 +369,19 @@ const split = (s: string) => s.split('|');
   .quote { margin: -60px 0 0 -40px; position: relative; padding: 26px 28px; background: var(--ink); color: var(--on-ink); border-radius: var(--radius); max-width: 360px; box-shadow: 0 30px 60px -30px rgba(12, 20, 34, .6); }
   .quote p { font: italic 400 21px/1.35 var(--serif); margin: 0 0 12px; }
   .quote footer { font-size: 13px; color: var(--amber); font-weight: 700; letter-spacing: .04em; }
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: clamp(70px, 9vw, 120px); border-top: 1px solid var(--line-paper); }
-  .stat { padding: 34px 24px 0 0; border-right: 1px solid var(--line-paper); padding-left: 24px; }
-  .stat:first-child { padding-left: 0; }
-  .stat:last-child { border-right: 0; }
-  .stat-num { font: 400 clamp(46px, 5.4vw, 78px)/1 var(--serif); margin: 0 0 10px; letter-spacing: -.03em; }
-  .stat-num .suffix { color: var(--coral); }
-  .stat-label { font-size: 15px; max-width: 24ch; }
+  .stats { display: flex; justify-content: center; align-items: center; gap: clamp(30px, 8vw, 140px); margin-top: clamp(80px, 10vw, 140px); padding-top: clamp(50px, 6vw, 80px); border-top: 1px solid var(--line-paper); text-align: center; }
+  .stat { display: grid; justify-items: center; }
+  .stat-ghost .suffix { color: transparent !important; -webkit-text-stroke: 0; }
+  .stat-num { position: relative; isolation: isolate; font: 400 clamp(96px, 15vw, 210px)/.9 var(--serif); margin: 0; letter-spacing: -.05em; }
+  .stat-num .suffix { color: var(--coral); font: 500 .5em/1 var(--sans); vertical-align: .9em; margin-left: .06em; }
+  .stat-ghost { position: absolute; inset: 0; color: transparent; -webkit-text-stroke: 1.2px rgba(233, 162, 59, .55); white-space: nowrap; pointer-events: none; transform: translate(12px, -12px); z-index: -1; transition: transform 1.6s var(--ease) .5s; }
+  .js .stat:not(.is-in) .stat-ghost { transform: translate(0, 0); }
+  .stat-line { width: 80%; height: 14px; margin: 6px 0 16px; overflow: visible; }
+  .stat-line path { fill: none; stroke: var(--amber); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 200; stroke-dashoffset: 0; transition: stroke-dashoffset 1.4s var(--ease) .7s; }
+  .js .stat:not(.is-in) .stat-line path { stroke-dashoffset: 200; }
+  .stat-label { font-size: clamp(16px, 1.4vw, 19px); font-weight: 600; letter-spacing: .02em; margin: 0; }
+  .stat-sep { font-size: clamp(22px, 2.4vw, 34px); color: var(--amber); animation: sepSpin 12s linear infinite; }
+  @keyframes sepSpin { to { transform: rotate(360deg); } }
 
   /* SECTION HEADS */
   .head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 60px; margin-bottom: clamp(44px, 6vw, 80px); }
@@ -425,9 +431,6 @@ const split = (s: string) => s.split('|');
   .approach { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(40px, 7vw, 110px); align-items: center; }
   .approach h2 { margin: 18px 0 24px; }
   .approach h2 :global(em) { color: var(--coral); }
-  .ouro { width: 100%; max-width: 440px; margin-inline: auto; display: block; }
-  .ouro-body { transform-origin: 150px 150px; animation: ouro 16s linear infinite; }
-  @keyframes ouro { to { transform: rotate(360deg); } }
   .principles { list-style: none; counter-reset: p; padding: 0; margin: 30px 0 0; display: grid; gap: 0; }
   .principles li { counter-increment: p; padding: 18px 0 18px 54px; border-top: 1px solid var(--line-paper); position: relative; color: var(--text-soft); }
   .principles li::before { content: '0' counter(p); position: absolute; left: 0; top: 18px; font: italic 400 22px/1.2 var(--serif); color: var(--coral); }
@@ -496,10 +499,6 @@ const split = (s: string) => s.split('|');
     .hero { padding-top: 110px; }
     .hero-grid, .about-grid, .approach, .exp-grid, .studio-inner { grid-template-columns: 1fr; }
     .hero-visual { width: min(86%, 440px); margin: 10px auto 0; order: -1; }
-    .stats { grid-template-columns: 1fr 1fr; }
-    .stat { padding: 26px 16px 26px 0 !important; border-right: 0; border-bottom: 1px solid var(--line-paper); }
-    .stat:nth-child(odd) { border-right: 1px solid var(--line-paper); }
-    .stat:nth-child(even) { padding-left: 16px !important; }
     .quote { margin: -50px 0 0 16px; }
     .exp-head { position: static; }
     .edu { grid-template-columns: 1fr; }
@@ -508,7 +507,9 @@ const split = (s: string) => s.split('|');
   @media (max-width: 640px) {
     .services, .tool-grid, .cases { grid-template-columns: 1fr; }
     .hero h1 { font-size: clamp(46px, 13vw, 64px); }
-    .stat-num { font-size: 40px; }
+    .stats { flex-direction: column; gap: 26px; }
+    .stat-num { font-size: clamp(64px, 22vw, 96px); }
+    .stat-label { font-size: 14px; }
     .contact-actions .btn { width: 100%; justify-content: center; }
   }
 </style>
