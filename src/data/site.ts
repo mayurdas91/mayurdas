@@ -117,7 +117,7 @@ export const serviceDetails: Record<string, {
     problem: 'Your pages exist, but they sit on page three, and paid ads are the only traffic that ever shows up.',
     deliverables: ['On-page work: titles, headings, meta and internal links', 'Technical checks: indexing, speed and structured data', 'SERP analysis for every target keyword', 'Links earned with content worth citing'],
     result: 'At Cyntra Techlabs, my SEO-led content roadmap raised domain authority by 20+ points and brought a 30% increase in footfall.',
-    proofs: [{ label: 'My Cyntra role', href: '/about/#experience' }, { label: 'Tech & SaaS articles', href: '/samples/#tech' }],
+    proofs: [{ label: 'My Cyntra role', href: '/#experience' }, { label: 'Tech & SaaS articles', href: '/samples/#tech' }],
   },
   copy: {
     problem: 'Visitors land, scroll and leave. The page explains what you do, but never gives them a reason to act today.',
@@ -141,7 +141,7 @@ export const serviceDetails: Record<string, {
     problem: 'Your product is powerful, but users get stuck at sign-up, and your sales team keeps explaining the same feature.',
     deliverables: ['Interface copy, onboarding flows and error messages', 'Help content and product walkthroughs', 'Whitepapers and customer case studies', 'Support for functional and usability testing'],
     result: 'For Business Roam, a B2B travel and expense SaaS platform, I wrote 10+ web pages and worked on UX writing and usability testing for the web app.',
-    proofs: [{ label: 'My Business Roam role', href: '/about/#experience' }, { label: 'Website copy samples', href: '/samples/#web' }],
+    proofs: [{ label: 'My Business Roam role', href: '/#experience' }, { label: 'Website copy samples', href: '/samples/#web' }],
   },
   data: {
     problem: 'Your numbers live in a dozen spreadsheets, and nobody can say which products are paying their way.',
@@ -153,7 +153,7 @@ export const serviceDetails: Record<string, {
     problem: 'Your team wants to use AI, but the drafts come out generic, and fixing them takes longer than writing from scratch.',
     deliverables: ['Custom GPTs set up with your brand voice', 'Prompt libraries for research, briefs and drafts', 'Editorial workflows with human review built in'],
     result: 'At Cyntra Techlabs, I ran whitepapers, case studies and UX copy through AI-assisted editorial workflows with Claude and ChatGPT. My MBA is in AI and machine learning.',
-    proofs: [{ label: 'My Cyntra role', href: '/about/#experience' }],
+    proofs: [{ label: 'My Cyntra role', href: '/#experience' }],
   },
 };
 
