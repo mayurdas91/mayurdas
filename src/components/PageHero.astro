@@ -1,0 +1,20 @@
+---
+// Dark header used by inner pages (services, about, case-study index).
+interface Props { eyebrow: string; }
+const { eyebrow } = Astro.props;
+---
+<header class="p-hero dark grain">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>{eyebrow}</p>
+    <h1 class="p-title"><slot name="title" /></h1>
+    <div class="lede soft" data-reveal style="--d:2"><slot /></div>
+  </div>
+</header>
+<style>
+  .p-hero { position: relative; padding: 160px 0 90px; overflow: hidden; }
+  .eyebrow { display: flex; }
+  .p-title { font-size: clamp(42px, 6.4vw, 92px); font-weight: 400; margin: 18px 0 24px; max-width: 16ch; }
+  .p-title :global(em) { color: var(--amber); }
+  .lede :global(p) { margin: 0 0 .8em; }
+  @media (max-width: 860px) { .p-hero { padding-top: 140px; } }
+</style>

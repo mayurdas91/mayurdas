@@ -5,14 +5,13 @@ import { photos, contactHref } from '../data/site';
 
 const isPost = (t: string) => /^(Instagram|Facebook) post \d+$/.test(t);
 ---
-<Base title="Writing samples" description={`${sampleCount}+ published pieces by Mayur Das: tech and SaaS articles, website copy, founder profiles, press features and social media campaigns.`}>
+<Base title="SEO Writing Portfolio" description={`SEO writing portfolio of Mayur Das, SaaS content writer and technical content writer: ${sampleCount}+ published articles, website copy, PR features and social campaigns.`} crumbs={[{ name: 'Writing samples', href: '/samples/' }]}>
   <header class="s-hero dark grain">
     <div class="photo s-photo" aria-hidden="true"><img src={photos.typewriter.src} alt="" width="1600" height="1000" /></div>
     <div class="wrap s-hero-inner">
-      <a class="back" href="/"><span aria-hidden="true">←</span> Home</a>
-      <p class="eyebrow" data-reveal>Writing samples</p>
+      <p class="eyebrow" data-reveal>SEO writing portfolio</p>
       <h1 class="split"><span class="line"><span>Don’t take my word for it.</span></span><span class="line" style="--i:1"><span><em>Read mine.</em></span></span></h1>
-      <p class="lede soft" data-reveal style="--d:2">{sampleCount}+ live pieces across tech articles, websites, PR and social media. Every link opens the published work on its own site, in a new tab.</p>
+      <p class="lede soft" data-reveal style="--d:2">{sampleCount}+ live pieces from my work as a SaaS and technical content writer, across articles, websites, PR and social media. Every link opens the published work on its own site, in a new tab.</p>
     </div>
     <a class="credit" href={photos.typewriter.link} target="_blank" rel="noopener">Photo: {photos.typewriter.by}</a>
   </header>

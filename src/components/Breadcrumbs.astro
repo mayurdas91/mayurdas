@@ -1,0 +1,22 @@
+---
+// Visible breadcrumb trail. It sits over the dark page header, so it is positioned absolutely.
+interface Props { crumbs: { name: string; href: string }[]; }
+const { crumbs } = Astro.props;
+const all = [{ name: 'Home', href: '/' }, ...crumbs];
+---
+<nav class="crumbs wrap" aria-label="Breadcrumb">
+  <ol>
+    {all.map((c, i) => (
+      <li>{i < all.length - 1 ? <a href={c.href}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>
+    ))}
+  </ol>
+</nav>
+<style>
+  .crumbs { position: absolute; left: 0; right: 0; top: 108px; z-index: 5; }
+  ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; font-size: 14px; font-weight: 600; color: var(--on-ink-soft); }
+  li + li::before { content: '/'; margin-right: 6px; opacity: .5; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--amber); }
+  [aria-current] { color: var(--on-ink); }
+  @media (max-width: 860px) { .crumbs { top: 92px; } }
+</style>

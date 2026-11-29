@@ -4,6 +4,9 @@ sector: 3D printing and e-commerce content
 client: The Custom Craft
 order: 2
 featured: true
+seoTitle: "SEO Content Strategy Case Study: The Custom Craft"
+seoDescription: "SEO content strategy case study: 3D printing SEO for The Custom Craft, built on topical authority research, site structure and blogs. Website visits up 46%, conversion up 22%."
+kicker: SEO content strategy case study
 role: Content strategy, site structure and SEO blogs
 summary: I researched 3D printing, shaped the layout and content of the website, and wrote the blogs that built the business's authority. Website visits grew 46% and customer conversion improved 22%.
 disciplines: [Content strategy, Topical research, Website structure, Blog writing]

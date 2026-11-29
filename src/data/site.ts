@@ -2,13 +2,16 @@
 
 export const profile = {
   name: 'Mayur Das',
-  role: 'Content Strategist & Conversion Copywriter',
+  role: 'SEO Content Strategist & Conversion Copywriter',
   location: 'New Delhi, India',
   email: 'mayur.das91@gmail.com',
   linkedin: 'https://www.linkedin.com/in/touchofmedas/',
   studio: { name: 'Studio Ra Hu', url: 'https://studio-ra-hu.vercel.app/' },
   description:
-    'Mayur Das is a content strategist and conversion copywriter with 10+ years across SaaS, fintech, edtech, healthcare and consumer brands. SEO, full-funnel content and AI-powered marketing from New Delhi.',
+    'Content strategist and conversion copywriter with 10+ years of experience in SEO, SaaS content, website copywriting and content marketing. Explore my work and case studies.',
+  url: 'https://mayurdas.vercel.app',
+  // Other places that publish Mayur's work under his name (used for schema sameAs)
+  profiles: ['https://www.linkedin.com/in/touchofmedas/', 'https://www.ilovefreesoftware.com/author/mayur_ilfs'],
 };
 
 export const mailto = `mailto:${profile.email}?subject=${encodeURIComponent('Project enquiry')}`;
@@ -27,48 +30,56 @@ export const stats = [
 export const services = [
   {
     id: 'strategy',
+    proof: { label: 'The Custom Craft case study', href: '/work/the-custom-craft/' },
     title: 'Data-driven content strategy',
     body: 'Roadmaps built on keyword research, competitor gaps and your own analytics, so every piece has a job in the funnel, from first search to signed deal.',
     tags: ['Content roadmaps', 'Topical authority', 'TOFU · MOFU · BOFU'],
   },
   {
     id: 'seo',
+    proof: { label: 'SEO results at Cyntra: +20 domain authority', href: '/about/#experience' },
     title: 'SEO that compounds',
     body: 'On-page, technical and link-building work that turns your website into an asset that keeps earning traffic long after the campaign ends.',
     tags: ['On-page & technical SEO', 'SERP analysis', 'Link building'],
   },
   {
     id: 'copy',
+    proof: { label: 'Website copy samples', href: '/samples/#web' },
     title: 'Sales & conversion copy',
     body: 'Landing pages, product pages, ads and emails written to move a reader to act. Clear promise, real proof, one next step.',
     tags: ['Landing pages', 'Ad copy', 'Email & newsletters'],
   },
   {
     id: 'story',
+    proof: { label: 'Kaeppra case study', href: '/work/kaeppra/' },
     title: 'Brand voice & storytelling',
     body: 'A name, a voice and a story people repeat. I have named brands, set their tone, and kept it consistent across digital, print and the shop sign.',
     tags: ['Naming', 'Brand voice', 'Thought leadership'],
   },
   {
     id: 'ux',
+    proof: { label: 'UX writing for Business Roam', href: '/about/#experience' },
     title: 'UX writing & product communication',
     body: 'Interfaces, onboarding and help content that make complex products feel simple, tested with real users before they ship.',
     tags: ['UX writing', 'Whitepapers', 'Case studies'],
   },
   {
     id: 'social',
+    proof: { label: 'Social media samples', href: '/samples/#social' },
     title: 'Social media strategy',
     body: 'Platform-native copy and campaign calendars for LinkedIn, Instagram and Facebook that sound like you and give people a reason to stop scrolling.',
     tags: ['Campaigns', 'Editorial calendars', 'Platform copy'],
   },
   {
     id: 'data',
+    proof: { label: 'Kaeppra inventory dashboard', href: '/work/kaeppra/' },
     title: 'Analytics, dashboards & reporting',
     body: 'From raw spreadsheets to a dashboard that shows where your money works and where it is stuck. Data cleaning, visualisation and plain-English reports.',
     tags: ['Data preprocessing', 'Dashboards', 'Performance reporting'],
   },
   {
     id: 'ai',
+    proof: { label: 'AI-assisted workflows at Cyntra', href: '/about/#experience' },
     title: 'AI-powered content workflows',
     body: 'Custom GPTs, prompt systems and editorial workflows with Claude and ChatGPT that speed up research and production without losing a human voice.',
     tags: ['Prompt engineering', 'Custom GPTs', 'Workflow automation'],

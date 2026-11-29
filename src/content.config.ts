@@ -20,6 +20,9 @@ const work = defineCollection({
       cover: image().optional(), // put images in src/assets/work/
       coverAlt: z.string().optional(),
       role: z.string(), // what Mayur did, shown on cards
+      seoTitle: z.string(), // page <title>, leads with the page's keyword theme
+      seoDescription: z.string(),
+      kicker: z.string(), // visible label above the headline, carries the keyword theme
       results: z
         .array(z.object({ value: z.string(), label: z.string() }))
         .default([]), // only verified numbers

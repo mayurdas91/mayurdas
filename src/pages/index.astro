@@ -18,12 +18,12 @@ const split = (s: string) => s.split('|');
     <div class="glow" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow" data-reveal>Content strategist · Copywriter · Founder</p>
+        <p class="eyebrow" data-reveal>Freelance content strategist · Conversion copywriter</p>
         <h1 id="hero-title" class="split">
-          {split('Invisible brands|don’t get|<em>chosen.</em>').map((l, i) => <span class="line" style={`--i:${i}`}><span set:html={l} /></span>)}
+          {split('I turn search|visibility into|<em>business opportunities.</em>').map((l, i) => <span class="line" style={`--i:${i}`}><span set:html={l} /></span>)}
         </h1>
         <p class="lede soft" data-reveal style="--d:4">
-          I’m <strong class="hl">Mayur Das</strong>. For more than ten years I’ve written the words that get SaaS, fintech, edtech, healthcare and consumer brands found on Google, trusted by readers and chosen over the competition.
+          I’m <strong class="hl">Mayur Das</strong>, a content strategist and conversion copywriter with 10+ years of experience helping businesses attract the right audience through SEO, strategic content and persuasive website copy.
         </p>
         <div class="hero-cta" data-reveal style="--d:5">
           <a class="btn" href={contactHref} data-magnetic>Start a project <span class="arrow" aria-hidden="true">→</span></a>
@@ -36,7 +36,7 @@ const split = (s: string) => s.split('|');
         </ul>
       </div>
 
-      <div class="hero-visual" data-reveal="scale" style="--d:2">
+      <div class="hero-visual">
         <Ring text="Write ✦ Rank ✦ Convert ✦ Measure ✦ Evolve ✦ " size={560} class="hero-ring" />
         <div class="portrait">
           <Picture src={portrait} formats={['avif', 'webp']} widths={[360, 560, 820]} sizes="(max-width: 900px) 70vw, 420px" alt="Portrait of Mayur Das in a navy suit" loading="eager" fetchpriority="high" />
@@ -102,7 +102,7 @@ const split = (s: string) => s.split('|');
           <p class="eyebrow" data-reveal>What I do</p>
           <h2 id="services-title" class="split"><span class="line"><span>Stop being overlooked.</span></span><span class="line" style="--i:1"><span><em>Start being chosen.</em></span></span></h2>
         </div>
-        <p class="soft head-note" data-reveal style="--d:2">Guesswork is expensive. Each service below pairs persuasive writing with the data to prove it worked.</p>
+        <div class="head-note" data-reveal style="--d:2"><p class="soft">Guesswork is expensive. Each service below pairs persuasive writing with the data to prove it worked.</p><a class="link-arrow amber" href="/services/">All content marketing services <span class="arrow" aria-hidden="true">→</span></a></div>
       </div>
       <div class="services">
         {services.map((s, i) => (
@@ -196,6 +196,7 @@ const split = (s: string) => s.split('|');
         <p class="eyebrow" data-reveal>Experience</p>
         <h2 id="exp-title" class="split"><span class="line"><span>A decade of</span></span><span class="line" style="--i:1"><span><em>words that work.</em></span></span></h2>
         <p class="soft" data-reveal style="--d:2">From reputation content for 20+ clients to leading SEO strategy at a SaaS company, and now my own studio.</p>
+        <a class="link-arrow" href="/about/" data-reveal style="--d:3">More about me and how I work <span class="arrow" aria-hidden="true">→</span></a><br />
         <a class="link-arrow" href={profile.linkedin} target="_blank" rel="noopener" data-reveal style="--d:3">Full profile on LinkedIn <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
       </div>
       <ol class="timeline">
@@ -304,13 +305,14 @@ const split = (s: string) => s.split('|');
   .glow { position: absolute; width: 900px; height: 900px; right: -200px; top: -200px; border-radius: 50%; background: radial-gradient(circle, rgba(233, 162, 59, .28), rgba(232, 102, 74, .08) 45%, transparent 70%); filter: blur(20px); animation: drift 14s ease-in-out infinite alternate; }
   @keyframes drift { to { transform: translate(-120px, 80px) scale(1.1); } }
   .hero-grid { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(30px, 5vw, 80px); align-items: center; }
-  .hero h1 { font-size: clamp(52px, 8.4vw, 124px); line-height: .98; margin: 22px 0 28px; font-weight: 400; }
+  .hero h1 { font-size: clamp(46px, 6.6vw, 98px); line-height: .98; margin: 22px 0 28px; font-weight: 400; }
   .hero h1 :global(em) { color: var(--amber); }
   .hl { color: var(--on-ink); font-weight: 700; }
   .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
   .proof { list-style: none; padding: 0; margin: 44px 0 0; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 14.5px; color: var(--on-ink-soft); }
   .proof strong { color: var(--amber); }
-  .hero-visual { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
+  .hero-visual { position: relative; aspect-ratio: 1; display: grid; place-items: center; animation: heroIn 1.4s var(--ease) both; }
+  @keyframes heroIn { from { transform: scale(.94); } }
   .hero-visual :global(.hero-ring) { position: absolute; inset: -4%; width: 108%; height: 108%; color: var(--on-ink-soft); }
   .portrait { width: 76%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; position: relative; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .7), 0 0 0 8px rgba(233, 162, 59, .18); }
   .portrait :global(img) { width: 100%; height: 100%; object-fit: cover; }
@@ -349,6 +351,8 @@ const split = (s: string) => s.split('|');
   .head-row h2 :global(em) { color: var(--amber); }
   #work .head-row h2 :global(em) { color: var(--coral); }
   .head-note { max-width: 40ch; margin: 0; }
+  .head-note p { margin: 0 0 14px; }
+  .amber { color: var(--amber); }
 
   /* SERVICES */
   .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line-ink); border: 1px solid var(--line-ink); border-radius: var(--radius); overflow: hidden; }
