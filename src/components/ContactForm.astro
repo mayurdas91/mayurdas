@@ -1,7 +1,7 @@
 ---
 // Contact form. Web3Forms delivers each message to Mayur's inbox.
 // The access key is public by design: it can only send mail to the address it was issued for.
-import { contactForm, services } from '../data/site';
+import { contactForm } from '../data/site';
 ---
 <form class="cform" action="https://api.web3forms.com/submit" method="POST" data-cform novalidate>
   <input type="hidden" name="access_key" value={contactForm.accessKey} />
@@ -19,29 +19,14 @@ import { contactForm, services } from '../data/site';
       <input name="email" type="email" autocomplete="email" required maxlength="200" />
     </label>
   </div>
-  <div class="row">
-    <label class="field">
-      <span>Company or website</span>
-      <input name="company" type="text" autocomplete="organization" required maxlength="200" />
-    </label>
-    <label class="field">
-      <span>Service required</span>
-      <select name="service" required>
-        <option value="" disabled selected>Choose one</option>
-        {services.map((s) => <option>{s.title}</option>)}
-        <option>Not sure yet</option>
-      </select>
-    </label>
-  </div>
+  <label class="field">
+    <span>Company or website</span>
+    <input name="company" type="text" autocomplete="organization" required maxlength="200" />
+  </label>
   <label class="field">
     <span>Briefly, what problem are you trying to solve?</span>
     <textarea name="message" rows="4" required maxlength="5000"></textarea>
   </label>
-  <label class="field">
-    <span>Budget <em class="opt">(optional)</em></span>
-    <input name="budget" type="text" maxlength="120" />
-  </label>
-  <p class="next"><strong>What happens next:</strong> I read every enquiry myself and reply by email within 24 hours, with where I would start and what I would expect it to change.</p>
   <div class="send-row">
     <button class="btn" type="submit" data-magnetic><span class="send-label">Send message</span> <span class="arrow" aria-hidden="true">→</span></button>
     <p class="cform-status" role="status" aria-live="polite" data-cform-status></p>
@@ -63,7 +48,7 @@ import { contactForm, services } from '../data/site';
       // Show the browser's own messages for empty or invalid fields
       if (!form.checkValidity()) {
         const bad = form.querySelector<HTMLInputElement>(':invalid');
-        status.textContent = bad?.name === 'email' ? 'Please enter a valid email address.' : 'Please fill in every field except budget.';
+        status.textContent = bad?.name === 'email' ? 'Please enter a valid email address.' : 'Please fill in every field.';
         status.classList.add('err');
         bad?.focus();
         return;
@@ -97,18 +82,13 @@ import { contactForm, services } from '../data/site';
   .cform { width: min(100%, 680px); margin: 10px auto 18px; text-align: left; display: grid; gap: 16px; }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .field { display: grid; gap: 8px; font-size: 14px; font-weight: 700; color: var(--on-ink-soft); }
-  .field input, .field textarea, .field select {
+  .field input, .field textarea {
     width: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(245, 239, 228, .22);
     background-color: rgba(245, 239, 228, .06); color: var(--on-ink); font: 500 16px/1.5 var(--sans);
     transition: border-color .3s, background .3s;
   }
   .field textarea { resize: vertical; min-height: 130px; }
-  .field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--amber) 50%), linear-gradient(135deg, var(--amber) 50%, transparent 50%); background-position: calc(100% - 22px) 52%, calc(100% - 16px) 52%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 40px; }
-  .field select option { color: #0c1422; }
-  .opt { font-style: normal; font-weight: 500; opacity: .75; }
-  .next { margin: 0; font-size: 14.5px; color: var(--on-ink-soft); }
-  .next strong { color: var(--on-ink); }
-  .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--amber); background-color: rgba(245, 239, 228, .1); box-shadow: 0 0 0 3px rgba(233, 162, 59, .25); }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--amber); background-color: rgba(245, 239, 228, .1); box-shadow: 0 0 0 3px rgba(233, 162, 59, .25); }
   .hp { position: absolute; left: -9999px; }
   .send-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
   .send-row .btn[disabled] { opacity: .7; cursor: progress; }
