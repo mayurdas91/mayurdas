@@ -4,6 +4,9 @@ sector: Healthcare communication
 client: Mathura Das Mathur Hospital
 order: 3
 featured: true
+seoTitle: "Healthcare Newsletter Case Study"
+seoDescription: "Healthcare newsletter case study: healthcare communication and editorial design for a Women's Day newsletter shared with 300+ hospital staff, with verified medical content."
+kicker: Healthcare newsletter case study
 role: Editorial direction, medical research, copy and design
 summary: I designed and wrote a Women's Day newsletter for 300+ hospital staff, combining management's content with independently researched and verified medical material.
 disciplines: [Editorial strategy, Copywriting, Medical research and verification, Visual design]

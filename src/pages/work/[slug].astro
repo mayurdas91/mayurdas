@@ -12,13 +12,13 @@ const { entry, next } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
 ---
-<Base title={`${d.client}: case study`} description={d.summary}>
+<Base title={d.seoTitle} description={d.seoDescription} ogType="article" crumbs={[{ name: 'Case studies', href: '/work/' }, { name: d.client ?? d.sector, href: `/work/${entry.id}/` }]}
+  schema={[{ '@type': 'Article', headline: d.seoTitle, description: d.seoDescription, about: d.disciplines, author: { '@id': 'https://mayurdas.vercel.app/#person' }, publisher: { '@id': 'https://mayurdas.vercel.app/#person' }, mainEntityOfPage: new URL(`/work/${entry.id}/`, 'https://mayurdas.vercel.app').href, image: 'https://mayurdas.vercel.app/og.jpg', inLanguage: 'en-IN' }]}>
   <article>
     <header class="case-hero dark grain">
       <div class="wrap case-hero-grid">
         <div>
-          <a class="back" href="/#work"><span aria-hidden="true">←</span> All case studies</a>
-          <p class="eyebrow" data-reveal>Freelance project · {d.sector}</p>
+          <p class="eyebrow" data-reveal>{d.kicker} · Freelance project</p>
           <h1 transition:name={`title-${entry.id}`}>{d.title}</h1>
           <p class="lede soft" data-reveal style="--d:2">{d.summary}</p>
         </div>
@@ -69,7 +69,7 @@ const d = entry.data;
 </Base>
 
 <style>
-  .case-hero { position: relative; padding: 150px 0 80px; overflow: hidden; }
+  .case-hero { position: relative; padding: 160px 0 80px; overflow: hidden; }
   .case-hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(30px, 5vw, 70px); align-items: center; }
   .back { display: inline-flex; gap: 8px; color: var(--on-ink-soft); text-decoration: none; font-weight: 600; font-size: 15px; margin-bottom: 26px; }
   .back:hover { color: var(--amber); }
@@ -98,7 +98,7 @@ const d = entry.data;
   .cta-mini .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
   .cta-mini h2 { font-size: clamp(30px, 4vw, 48px); }
   @media (max-width: 860px) {
-    .case-hero { padding-top: 120px; }
+    .case-hero { padding-top: 140px; }
     .case-hero-grid, .facts { grid-template-columns: 1fr; }
   }
 </style>

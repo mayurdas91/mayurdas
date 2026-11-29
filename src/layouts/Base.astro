@@ -2,15 +2,42 @@
 import { ClientRouter } from 'astro:transitions';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { profile } from '../data/site';
-import '@fontsource-variable/fraunces/full.css';
-import '@fontsource-variable/fraunces/full-italic.css';
+import { profile, education } from '../data/site';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/fraunces/opsz-italic.css';
 import '@fontsource-variable/manrope';
 import '../styles/global.css';
 
-interface Props { title?: string; description?: string; }
-const { title, description = profile.description } = Astro.props;
-const fullTitle = title ? `${title} | Mayur Das` : 'Mayur Das | Content Strategist & Conversion Copywriter';
+interface Crumb { name: string; href: string; }
+interface Props {
+  title?: string;            // page title; " | Mayur Das" is added
+  description?: string;
+  crumbs?: Crumb[];          // trail after Home; shown on the page and in schema
+  schema?: Record<string, unknown>[]; // extra JSON-LD nodes for this page
+  noindex?: boolean;
+  ogType?: string;
+}
+const { title, description = profile.description, crumbs, schema = [], noindex = false, ogType = 'website' } = Astro.props;
+const fullTitle = title ? `${title} | Mayur Das` : 'Mayur Das | SEO Content Strategist & Conversion Copywriter';
+const site = profile.url;
+const personId = `${site}/#person`;
+const graph: Record<string, unknown>[] = [
+  { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: 'Mayur Das', inLanguage: 'en-IN', publisher: { '@id': personId } },
+  {
+    '@type': 'Person', '@id': personId, name: profile.name, url: `${site}/`, image: `${site}/og.jpg`,
+    jobTitle: profile.role, email: `mailto:${profile.email}`,
+    address: { '@type': 'PostalAddress', addressLocality: 'New Delhi', addressCountry: 'IN' },
+    knowsAbout: ['Content strategy', 'Search engine optimisation', 'Conversion copywriting', 'Website copywriting', 'Content marketing', 'UX writing', 'B2B and SaaS content'],
+    alumniOf: education.map((e) => ({ '@type': 'CollegeOrUniversity', name: e.place.split(',')[0] })),
+    sameAs: profile.profiles,
+  },
+  ...(crumbs?.length ? [{
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ name: 'Home', href: '/' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.href, site).href })),
+  }] : []),
+  ...schema,
+];
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.jpg', Astro.site);
 ---
@@ -21,22 +48,22 @@ const ogImage = new URL('/og.jpg', Astro.site);
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://images.unsplash.com" />
     <meta name="theme-color" content="#0c1422" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Mayur Das" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org', '@type': 'Person', name: profile.name, jobTitle: profile.role,
-      url: 'https://mayurdas.vercel.app', sameAs: [profile.linkedin, profile.studio.url],
-      address: { '@type': 'PostalAddress', addressLocality: 'New Delhi', addressCountry: 'IN' },
-    })} />
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
     <script is:inline>document.documentElement.classList.add('js');</script>
     <ClientRouter />
   </head>
@@ -45,6 +72,7 @@ const ogImage = new URL('/og.jpg', Astro.site);
     <div class="progress" aria-hidden="true" transition:persist></div>
     <Nav />
     <main id="main">
+      {crumbs?.length && <Breadcrumbs crumbs={crumbs} />}
       <slot />
     </main>
     <Footer />
@@ -124,7 +152,7 @@ const ogImage = new URL('/og.jpg', Astro.site);
       document.addEventListener('astro:page-load', () => { setup(); onScroll(); });
     </script>
     <style is:global>
-      .progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 200; background: linear-gradient(90deg, var(--coral), var(--amber)); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+      .progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 200; background: linear-gradient(90deg, var(--coral-hi), var(--amber)); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
       ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .55s; animation-timing-function: cubic-bezier(.2, .75, .15, 1); }
     </style>
   </body>

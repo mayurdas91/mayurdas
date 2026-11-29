@@ -9,7 +9,8 @@
   --paper-2: #ece3d3;
   --amber: #e9a23b;
   --amber-hi: #f6c56f;
-  --coral: #e8664a;
+  --coral: #b9442b;     /* text-safe on paper (4.7:1) */
+  --coral-hi: #e8664a;  /* decorative only */
   --text: #1a2233;
   --text-soft: #4a5468;
   --on-ink: #f5efe4;
@@ -40,7 +41,7 @@ a { color: inherit; }
 h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; letter-spacing: -.02em; margin: 0; line-height: 1.05; }
 h2 { font-size: clamp(38px, 5.4vw, 74px); }
 h3 { font-size: clamp(22px, 2vw, 28px); line-height: 1.2; }
-em, .ital { font-style: italic; font-variation-settings: 'SOFT' 100, 'WONK' 1; }
+em, .ital { font-style: italic; }
 p { margin: 0 0 1em; }
 ::selection { background: var(--amber); color: var(--ink); }
 :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
@@ -146,3 +147,4 @@ p { margin: 0 0 1em; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0s !important; }
   .js [data-reveal], .js .split .line > span { opacity: 1; transform: none; }
 }
+main { position: relative; display: block; }

@@ -4,6 +4,9 @@ sector: Retail branding and business intelligence
 client: Kaeppra
 order: 1
 featured: true
+seoTitle: "Retail Branding Case Study: Kaeppra"
+seoDescription: "Retail branding case study: how Mayur Das named and branded Kaeppra, then built an Excel inventory system and business intelligence dashboard that shows where capital is stuck."
+kicker: Retail branding case study
 role: Naming, identity, inventory system and BI dashboard
 summary: I built the Kaeppra brand from its name and logo to its shop signage, then gave the business an Excel inventory system and dashboard that shows where its capital is stuck.
 disciplines: [Naming, Visual identity, Inventory systems, Business intelligence]
