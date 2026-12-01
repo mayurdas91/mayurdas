@@ -9,7 +9,7 @@ export const profile = {
   studio: { name: 'Studio Ra Hu', url: 'https://studio-ra-hu.vercel.app/' },
   description:
     'Content strategist and conversion copywriter with 10+ years of experience in SEO, SaaS content, website copywriting and content marketing. Explore my work and case studies.',
-  url: 'https://mayurdas.vercel.app',
+  url: 'https://mayurdas.com',
   // Other places that publish Mayur's work under his name (used for schema sameAs)
   profiles: ['https://www.linkedin.com/in/touchofmedas/', 'https://www.ilovefreesoftware.com/author/mayur_ilfs'],
 };

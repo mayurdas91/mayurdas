@@ -32,7 +32,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   crumbs={[{ name: 'Services', href: '/services/' }]}
   schema={[{
     '@type': 'ItemList', name: 'Content marketing services',
-    itemListElement: services.map((s, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Service', name: s.title, description: s.body, provider: { '@id': 'https://mayurdas.vercel.app/#person' } } })),
+    itemListElement: services.map((s, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Service', name: s.title, description: s.body, provider: { '@id': 'https://mayurdas.com/#person' } } })),
   }]}
 >
   <PageHero eyebrow="Content marketing services">
