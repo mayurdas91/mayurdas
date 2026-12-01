@@ -13,7 +13,7 @@ const { Content } = await render(entry);
 const d = entry.data;
 ---
 <Base title={d.seoTitle} description={d.seoDescription} ogType="article" crumbs={[{ name: 'Case studies', href: '/work/' }, { name: d.client ?? d.sector, href: `/work/${entry.id}/` }]}
-  schema={[{ '@type': 'Article', headline: d.seoTitle, description: d.seoDescription, about: d.disciplines, author: { '@id': 'https://mayurdas.vercel.app/#person' }, publisher: { '@id': 'https://mayurdas.vercel.app/#person' }, mainEntityOfPage: new URL(`/work/${entry.id}/`, 'https://mayurdas.vercel.app').href, image: 'https://mayurdas.vercel.app/og.jpg', inLanguage: 'en-IN' }]}>
+  schema={[{ '@type': 'Article', headline: d.seoTitle, description: d.seoDescription, about: d.disciplines, author: { '@id': 'https://mayurdas.com/#person' }, publisher: { '@id': 'https://mayurdas.com/#person' }, mainEntityOfPage: new URL(`/work/${entry.id}/`, 'https://mayurdas.com').href, image: 'https://mayurdas.com/og.jpg', inLanguage: 'en-IN' }]}>
   <article>
     <header class="case-hero dark grain">
       <div class="wrap case-hero-grid">

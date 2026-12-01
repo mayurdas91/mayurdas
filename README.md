@@ -1,4 +1,4 @@
-# mayurdas.vercel.app
+# mayurdas.com
 
 Personal portfolio of Mayur Das, content strategist and conversion copywriter. Built with [Astro](https://astro.build), deployed on Vercel.
 

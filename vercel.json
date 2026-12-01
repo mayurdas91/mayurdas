@@ -1,5 +1,11 @@
 {
   "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "mayurdas.vercel.app" }],
+      "destination": "https://mayurdas.com/:path*",
+      "permanent": true
+    },
     { "source": "/about", "destination": "/", "permanent": true },
     { "source": "/about/", "destination": "/", "permanent": true }
   ]
